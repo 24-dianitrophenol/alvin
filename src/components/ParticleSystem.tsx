@@ -1,71 +1,53 @@
-import { useEffect, useState } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 
 interface Particle {
   id: number;
   x: number;
-  y: number;
   size: number;
-  speedX: number;
-  speedY: number;
+  delay: number;
+  duration: number;
+  driftX: number;
   color: string;
 }
 
+const PARTICLE_COLORS = ['#10b981', '#22c55e', '#34d399', '#14b8a6', '#059669'];
+
 export default function ParticleSystem() {
-  const [particles, setParticles] = useState<Particle[]>([]);
-
-  useEffect(() => {
-    const colors = ['#f97316', '#fb923c', '#fb7185', '#fbbf24', '#f59e0b'];
-    const newParticles: Particle[] = [];
-
-    for (let i = 0; i < 30; i++) {
-      newParticles.push({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 8 + 4,
-        speedX: (Math.random() - 0.5) * 0.5,
-        speedY: Math.random() * 0.3 + 0.1,
-        color: colors[Math.floor(Math.random() * colors.length)],
-      });
-    }
-
-    setParticles(newParticles);
-
-    const interval = setInterval(() => {
-      setParticles((prev) =>
-        prev.map((particle) => {
-          let newX = particle.x + particle.speedX;
-          let newY = particle.y + particle.speedY;
-
-          if (newY > 100) newY = -5;
-          if (newX > 100) newX = 0;
-          if (newX < 0) newX = 100;
-
-          return { ...particle, x: newX, y: newY };
-        })
-      );
-    }, 50);
-
-    return () => clearInterval(interval);
+  const particles = useMemo<Particle[]>(() => {
+    return Array.from({ length: 22 }, (_, i) => ({
+      id: i,
+      x: (i * 4.7 + 2) % 98,
+      size: 5 + (i % 4) * 2.5,
+      delay: -(i * 0.9),
+      duration: 11 + (i % 5) * 2.5,
+      driftX: (i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 10),
+      color: PARTICLE_COLORS[i % PARTICLE_COLORS.length],
+    }));
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0">
-      {particles.map((particle) => (
-        <div
-          key={particle.id}
-          className="absolute rounded-full transition-all duration-100 ease-linear"
-          style={{
-            left: `${particle.x}%`,
-            top: `${particle.y}%`,
-            width: `${particle.size}px`,
-            height: `${particle.size}px`,
-            backgroundColor: particle.color,
-            opacity: 0.6,
-            boxShadow: `0 0 ${particle.size * 2}px ${particle.color}`,
-          }}
-        />
-      ))}
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      {particles.map((particle) => {
+        const style: CSSProperties & Record<string, string> = {
+          left: `${particle.x}%`,
+          bottom: '-16px',
+          width: `${particle.size}px`,
+          height: `${particle.size}px`,
+          backgroundColor: particle.color,
+          boxShadow: `0 0 ${particle.size * 2}px ${particle.color}`,
+          animationDelay: `${particle.delay}s`,
+          '--duration': `${particle.duration}s`,
+          '--drift-x': `${particle.driftX}px`,
+        };
+
+        return (
+          <div
+            key={particle.id}
+            className="absolute rounded-full animate-float-particle"
+            style={style}
+          />
+        );
+      })}
     </div>
   );
 }

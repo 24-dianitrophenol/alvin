@@ -1,132 +1,192 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Heart, Award, Zap } from 'lucide-react';
-import FlowerAnimation from '../components/FlowerAnimation';
-import ParticleSystem from '../components/ParticleSystem';
 import TypewriterText from '../components/TypewriterText';
+import { ALVIN_INFO, type PageView } from '../data/celebrationData';
 
 interface CongratulationsPageProps {
-  setCurrentPage: (page: 'congratulations' | 'photos') => void;
+  onNavigate: (page: PageView) => void;
 }
 
-export default function CongratulationsPage({ setCurrentPage }: CongratulationsPageProps) {
+export default function CongratulationsPage({ onNavigate }: CongratulationsPageProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => setIsVisible(true), 100);
+    const timer = window.setTimeout(() => setIsVisible(true), 60);
+    return () => window.clearTimeout(timer);
   }, []);
 
+  const whatsappHref = `https://wa.me/${ALVIN_INFO.whatsappNumber}?text=${encodeURIComponent(
+    'Congratulations C.E.O Alvin! Wishing you, Joel, Farid, Tamu Billing System & the Class of 2026 continued success!'
+  )}`;
+
   return (
-    <div className="min-h-screen pt-32 md:pt-40 pb-12 px-6 relative overflow-hidden flex flex-col items-center justify-center">
-      <ParticleSystem />
-      <FlowerAnimation />
+    <main className="min-h-screen pt-24 sm:pt-28 pb-24 md:pb-16 px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto space-y-16 sm:space-y-20">
+        {/* HERO */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div
+            className={`lg:col-span-7 text-center lg:text-left transition-all duration-700 ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+            }`}
+          >
+            <p className="text-sm sm:text-base font-semibold text-emerald-700 mb-3">
+              Wishes from Tamu Billing System to Class of 2026
+            </p>
 
-      <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center flex-grow">
-        
-        {/* Left Column: Text Content */}
-        <div 
-          className={`text-center md:text-left transition-all duration-1000 transform ${
-            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
-          }`}
-        >
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-50 border border-orange-200 rounded-lg mb-8 shadow-sm">
-             <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
-             <span className="text-sm font-bold text-orange-800 tracking-wider uppercase">Congratulations!</span>
-             <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.08] tracking-tight mb-5">
+              Celebrating{' '}
+              <TypewriterText
+                text="Alvin"
+                className="bg-gradient-to-r from-emerald-800 via-emerald-600 to-teal-500 bg-clip-text text-transparent inline-block"
+                startDelay={300}
+                loop={true}
+              />
+              <span className="block text-xl sm:text-2xl lg:text-3xl font-bold text-slate-700 mt-3">
+                Software Engineer &amp; C.E.O, Tamu Billing System
+              </span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Tamu Billing System proudly celebrates our C.E.O <strong className="text-slate-900">Alvin</strong>,
+              alongside <strong className="text-slate-900">Joel</strong>, <strong className="text-slate-900">Farid</strong>,
+              and every member of the <strong className="text-emerald-700">Class of 2026</strong>. Here is to the memories
+              we built, the systems we engineered, and the bright chapters ahead.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <button
+                type="button"
+                onClick={() => onNavigate('gallery')}
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 hover:from-emerald-800 hover:to-teal-700 text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-700/20 transition-all"
+              >
+                <span>View Gallery</span>
+                <i className="fa-solid fa-arrow-right text-sm" aria-hidden="true" />
+              </button>
+
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-emerald-300 hover:border-emerald-500 hover:bg-emerald-50 text-emerald-800 font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition-all"
+              >
+                <i className="fa-brands fa-whatsapp text-emerald-600 text-lg" aria-hidden="true" />
+                <span>Send Wishes</span>
+              </a>
+            </div>
+
+            {/* Clean Quick Page Links — Free Font Awesome Icons */}
+            <div className="mt-8 pt-7 border-t border-emerald-200/70 flex flex-wrap items-center justify-center lg:justify-start gap-x-7 gap-y-3 text-sm font-semibold text-slate-600">
+              <button
+                type="button"
+                onClick={() => onNavigate('code')}
+                className="inline-flex items-center gap-2 hover:text-emerald-700 transition-colors"
+              >
+                <i className="fa-brands fa-react text-emerald-600" aria-hidden="true" />
+                <span>React &amp; JS Words of Success</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('systems')}
+                className="inline-flex items-center gap-2 hover:text-emerald-700 transition-colors"
+              >
+                <i className="fa-solid fa-layer-group text-emerald-600" aria-hidden="true" />
+                <span>Tamu Tech Systems</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('team')}
+                className="inline-flex items-center gap-2 hover:text-emerald-700 transition-colors"
+              >
+                <i className="fa-solid fa-graduation-cap text-emerald-600" aria-hidden="true" />
+                <span>Alvin, Joel &amp; Farid</span>
+              </button>
+            </div>
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-black text-gray-900 leading-[1.1] mb-6">
-            Celebrating
-            <br />
-              <TypewriterText 
-              text={`Engineer Watmon Shafik`}
-              className="bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 bg-clip-text text-transparent inline-block mt-0 whitespace-pre-wrap" 
-              startDelay={500}
-              loop={true}
-            />
-            <br />
-            <span className="text-2xl md:text-4xl font-bold text-gray-700 mt-2 block opacity-0 animate-[fadeIn_1s_ease-out_2.5s_forwards]">
-              Electrical Engineer.
-            </span>
-          </h1>
+          {/* Right Column: Pure Portrait Occupying Container Completely */}
+          <div
+            className={`lg:col-span-5 transition-all duration-700 delay-150 ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+            }`}
+          >
+            <div className="relative max-w-md mx-auto">
+              <div className="absolute -inset-3 bg-gradient-to-br from-emerald-400/30 via-green-300/20 to-teal-400/30 rounded-[2.5rem] blur-2xl -z-10" />
+              <div className="aspect-[4/5] w-full rounded-[2rem] overflow-hidden shadow-2xl shadow-emerald-950/15 border-4 border-white bg-emerald-100">
+                <img
+                  src={encodeURI('/images/alvin 2.jpeg')}
+                  onError={(e) => {
+                    e.currentTarget.src = '/images/optimized/1.jpg';
+                  }}
+                  alt="Alvin — Software Engineer and C.E.O of Tamu Billing System"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
 
-          <p className="text-lg md:text-xl text-gray-600 mb-10 leading-relaxed max-w-xl mx-auto md:mx-0">
-            Today, we celebrate not just your achievements, but the passion and commitment you bring to every project. Your innovative solutions and unwavering dedication have made a lasting impact.
+        {/* GRADUATION WEEK FREE SYSTEM OPERATIONS OFFER FROM TAMU BILLING SYSTEM */}
+        <section className="rounded-[2rem] bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 text-white p-7 sm:p-11 lg:p-14 shadow-2xl shadow-emerald-950/15">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex items-center gap-2.5 text-emerald-200 text-sm font-semibold">
+                <i className="fa-solid fa-gift text-emerald-300 text-base" aria-hidden="true" />
+                <span>Graduation Week Celebration Offer — Tamu Billing System</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black leading-tight">
+                Free System Operations for the Entire Graduation Week
+              </h2>
+
+              <p className="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl">
+                In celebration of our C.E.O <strong className="text-white">Alvin</strong> and the
+                graduating <strong className="text-white">Class of 2026</strong>, Tamu Billing System
+                and Tamu Tech are offering completely free system operations throughout graduation
+                week. Start early and sign up today on <strong className="text-white">Tamu Billing System</strong> and{' '}
+                <strong className="text-white">TamuPOS</strong>.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3.5">
+              <a
+                href={ALVIN_INFO.tamuBillingSignupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full px-6 py-4 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-900 font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-3 shadow-md transition-all"
+              >
+                <i className="fa-solid fa-wifi text-emerald-600 text-base" aria-hidden="true" />
+                <span>Sign Up — Tamu Billing System</span>
+                <i className="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-600" aria-hidden="true" />
+              </a>
+
+              <a
+                href={ALVIN_INFO.tamuPosSignupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full px-6 py-4 rounded-2xl bg-emerald-600/40 hover:bg-emerald-600/60 border border-emerald-300/40 text-white font-extrabold text-sm sm:text-base inline-flex items-center justify-center gap-3 transition-all"
+              >
+                <i className="fa-solid fa-cash-register text-emerald-200 text-base" aria-hidden="true" />
+                <span>Sign Up — TamuPOS</span>
+                <i className="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-200" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* SUBTLE 2026 GRADUATION EMBLEM FOOTER */}
+        <footer className="text-center pt-4 pb-6">
+          <img
+            src="/images/Background.jpg"
+            alt="Congrats 2026"
+            className="w-36 sm:w-44 h-auto mx-auto object-contain mix-blend-multiply mb-3"
+          />
+          <p className="text-xl sm:text-2xl font-black bg-gradient-to-r from-emerald-800 via-emerald-600 to-teal-600 bg-clip-text text-transparent">
+            Class of 2026
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
-            <button 
-              onClick={() => setCurrentPage('photos')}
-              className="px-8 py-4 bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-full font-bold flex items-center gap-2 hover:from-orange-600 hover:to-rose-600 transition-all hover:scale-105 shadow-xl"
-            >
-              View Gallery <ArrowRight size={20} />
-            </button>
-            <a 
-              href="https://wa.me/256703328539?text=Congratulations%20Engineer%20Watmon%20Shafik!%20%F0%9F%8E%89"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 bg-white border-2 border-green-500 text-green-600 rounded-full font-bold flex items-center gap-2 hover:bg-green-50 transition-all hover:scale-105 shadow-sm"
-            >
-              <Heart size={20} className="fill-current" /> Send Wishes
-            </a>
-          </div>
-        </div>
-
-        {/* Right Column: Image & Abstract Background */}
-        <div 
-          className={`relative transition-all duration-1000 delay-300 transform ${
-            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
-          }`}
-        >
-          {/* Abstract Blob Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-amber-200 via-orange-100 to-rose-200 rounded-[3rem] transform rotate-3 scale-90 md:scale-105 z-0 blur-xl opacity-60 animate-pulse duration-[4s]"></div>
-          
-          <div className="relative z-10">
-             {/* Main Image */}
-             <div className="relative rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white max-w-lg mx-auto">
-               <img 
-                 src="/images/9.jpg" 
-                 alt="Engineer Watmon Shafik" 
-                 className="w-full h-auto max-h-[550px] object-cover object-top transform transition-transform hover:scale-105 duration-700" 
-               />
-             </div>
-
-             {/* Floating Badges */}
-             <div className="absolute -top-6 right-4 md:-right-4 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce" style={{ animationDuration: '3s' }}>
-               <div className="bg-green-100 p-2 rounded-full">
-                 <Award className="text-green-600" size={24} />
-               </div>
-               <div>
-                  <p className="text-xs text-gray-500 font-bold uppercase">Award</p>
-                  <p className="text-sm font-bold text-gray-900">Electrical Engineer</p>
-               </div>
-             </div>
-
-             <div className="absolute -bottom-8 left-4 md:-left-4 bg-gray-900 text-white p-4 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce" style={{ animationDuration: '4s', animationDelay: '1s' }}>
-                <div className="bg-orange-500 p-2 rounded-full">
-                  <Zap className="text-white" size={20} />
-                </div>
-                <div>
-                   <p className="text-xs text-gray-400 font-bold uppercase">Skill</p>
-                   <p className="text-sm font-bold">Innovation</p>
-                </div>
-             </div>
-          </div>
-        </div>
-
+          <p className="text-xs sm:text-sm text-slate-500 mt-1.5">
+            Celebration &amp; Wishes from Tamu Billing System — Honoring C.E.O Alvin, Joel, Farid &amp; Classmates
+          </p>
+        </footer>
       </div>
-
-      {/* Footer Image */}
-      <div className="mt-12 w-full text-center relative z-10">
-        <img 
-          src="/images/Background.png" 
-          alt="Celebration Background" 
-          className="w-32 md:w-48 h-auto mx-auto object-contain mb-2 opacity-80"
-        />
-        <p className="text-xl md:text-3xl font-black text-gray-900 tracking-wide">
-          Graduate class of 2025
-        </p>
-      </div>
-    </div>
+    </main>
   );
 }

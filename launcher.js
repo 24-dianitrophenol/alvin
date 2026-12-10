@@ -1,32 +1,13 @@
 #!/usr/bin/env node
 
-const readline = require('readline');
-const { exec } = require('child_process');
-const https = require('https');
+import { exec } from 'child_process';
 
 const targetURL = 'http://localhost:5173';
 
 console.clear();
 
 function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-async function typeCharacter(char) {
-  process.stdout.write('\x1b[1m\x1b[33m');
-
-  for (let i = 0; i < 5; i++) {
-    process.stdout.write('\r' + char + ' '.repeat(i % 2));
-    await sleep(100);
-  }
-
-  process.stdout.write('\x1b[0m\n');
-}
-
-function playBeep() {
-  process.stdout.write('\x07');
-  setTimeout(() => process.stdout.write('\x07'), 150);
-  setTimeout(() => process.stdout.write('\x07'), 300);
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function openBrowser(url) {
@@ -47,32 +28,23 @@ function openBrowser(url) {
 }
 
 async function main() {
-  console.log('\x1b[36m╔════════════════════════════════════════╗\x1b[0m');
-  console.log('\x1b[36m║   Celebration Launcher Starting...    ║\x1b[0m');
-  console.log('\x1b[36m╚════════════════════════════════════════╝\x1b[0m\n');
+  console.log('\x1b[32m╔══════════════════════════════════════════════════╗\x1b[0m');
+  console.log('\x1b[32m║  Celebrating Alvin — Class of 2026 Launcher      ║\x1b[0m');
+  console.log('\x1b[32m╚══════════════════════════════════════════════════╝\x1b[0m\n');
 
-  await sleep(500);
+  await sleep(400);
+  console.log('\x1b[32m→ Software Engineer & C.E.O — Tamu Billing System\x1b[0m');
+  console.log('\x1b[36m→ Systems: TamuPOS • SNOAMS • Tamu Billing System\x1b[0m');
+  console.log('\x1b[33m→ Team: Joel, Farid & KyU Class of 2026\x1b[0m\n');
 
-  console.log('\x1b[33mTyping animation:\x1b[0m');
-  await typeCharacter('🎉');
-
-  await sleep(300);
-
-  console.log('\n\x1b[35m♪ Playing celebration sound...\x1b[0m');
-  playBeep();
-
-  await sleep(1000);
-
-  console.log('\n\x1b[32m→ Opening celebration page...\x1b[0m');
-  console.log(`\x1b[34m  URL: ${targetURL}\x1b[0m\n`);
-
+  await sleep(700);
+  console.log(`\x1b[32m→ Opening celebration page: ${targetURL}\x1b[0m\n`);
   openBrowser(targetURL);
 
-  await sleep(1000);
-
-  console.log('\x1b[36m════════════════════════════════════════\x1b[0m');
-  console.log('\x1b[32m✨ Congratulations, Engineer Mudashi Shaban! ✨\x1b[0m');
-  console.log('\x1b[36m════════════════════════════════════════\x1b[0m\n');
+  await sleep(800);
+  console.log('\x1b[32m══════════════════════════════════════════════════\x1b[0m');
+  console.log('\x1b[1m\x1b[32m✨ Congratulations, Alvin! Class of 2026 ✨\x1b[0m');
+  console.log('\x1b[32m══════════════════════════════════════════════════\x1b[0m\n');
 }
 
 main().catch(console.error);

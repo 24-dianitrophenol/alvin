@@ -5,131 +5,111 @@ interface IntroTerminalProps {
   onComplete: () => void;
 }
 
+const SCRIPT_LINES = [
+  '> INITIALIZING TAMU_BILLING_SYSTEM CELEBRATION v2026...',
+  '> RUNTIME: [REACT 18, JAVASCRIPT ES2026, TAILWIND]',
+  '> HONORING: ALVIN — SOFTWARE ENGINEER & C.E.O, TAMU BILLING SYSTEM',
+  "> IMPORTING <CelebrateAlvin /> FROM './src/pages/CongratulationsPage.tsx'...",
+  '> TAMU TECH SYSTEMS:',
+  '  [✓] Tamu Billing System — WiFi Hotspot & ISP Billing',
+  '  [✓] TamuPOS — Cloud & Offline Point of Sale',
+  '  [✓] SNOAMS System — St. Noa Mawaggali S.S.S E-Services',
+  '> GRADUATING TEAM: [ALVIN, JOEL, FARID] + CLASS OF 2026',
+  '> OFFER ACTIVE: FREE SYSTEM OPERATIONS ALL GRADUATION WEEK',
+  '> LAUNCHING CELEBRATION...',
+];
+
 const IntroTerminal = ({ onComplete }: IntroTerminalProps) => {
-  const [lines, setLines] = useState<string[]>([]);
-  const [currentLineIndex, setCurrentLineIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(1);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const audioContextRef = useRef<AudioContext | null>(null);
-
-  // Extensive script to mimic a complex boot sequence/coding session
-  const scriptLines = [
-    "> INITIALIZING KERNEL...",
-    "> LOADING MODULES: [REACT, TYPESCRIPT, VITE, TAILWIND]...",
-    "> MOUNTING VIRTUAL FILE SYSTEM...",
-    "> ACCESSING SECURE ENVIRONMENT...",
-    "> USER AUTHENTICATED: PROGRAMMER ALVIN",
-    "> LOADING PREFERENCES...",
-    "> SETTING UP WORKSPACE...",
-    "> IMPORTING 'Watmon-Shafik' FROM 'Systems/Watmon-Shafik'...",
-    "> EXECUTING 'main.tsx'...",
-    "> COMPILING ASSETS...",
-    "  [SUCCESS] index.css built in 20ms",
-    "  [SUCCESS] App.tsx transpiled",
-    "> RUNNING DIAGNOSTICS...",
-    "  CHECKING MEMORY INTEGRITY... OK",
-    "  CHECKING NETWORK LATENCY... 12ms",
-    "> ALL SYSTEMS GO.",
-    "> INITIATING LAUNCH SEQUENCE...",
-    "> 3...",
-    "> 2...",
-    "> 1...",
-    "> WELCOME."
-  ];
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
-    try {
-      audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
-    } catch (e) {
-      console.error("Web Audio API not supported", e);
+    if (visibleCount >= SCRIPT_LINES.length) {
+      const doneTimer = window.setTimeout(() => {
+        onCompleteRef.current();
+      }, 550);
+      return () => window.clearTimeout(doneTimer);
     }
-    
-    return () => {
-      audioContextRef.current?.close();
-    };
-  }, []);
 
-  const playKeySound = () => {
-    if (!audioContextRef.current || audioContextRef.current.state === 'suspended') {
-        audioContextRef.current?.resume().catch(() => {});
-    }
-    if (!audioContextRef.current) return;
+    const nextTimer = window.setTimeout(() => {
+      setVisibleCount((prev) => prev + 1);
+    }, 110);
 
-    const ctx = audioContextRef.current;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(150 + Math.random() * 50, ctx.currentTime); 
-    
-    gain.gain.setValueAtTime(0.1, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start();
-    osc.stop(ctx.currentTime + 0.05);
-  };
+    return () => window.clearTimeout(nextTimer);
+  }, [visibleCount]);
 
   useEffect(() => {
-    if (currentLineIndex >= scriptLines.length) {
-      const timer = setTimeout(onComplete, 1000);
-      return () => clearTimeout(timer);
-    }
-
-    const currentLineText = scriptLines[currentLineIndex];
-
-    // Reveal full line immediately
-    setLines(prev => {
-      const newLines = [...prev];
-      newLines[currentLineIndex] = currentLineText;
-      return newLines;
-    });
-    
-    playKeySound();
-
-    const timer = setTimeout(() => {
-        setCurrentLineIndex(prev => prev + 1);
-        setLines(prev => [...prev, ""]); 
-    }, 100);
-
     if (scrollRef.current) {
-        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
+  }, [visibleCount]);
 
-    return () => clearTimeout(timer);
-  }, [currentLineIndex]); 
+  const progress = Math.min(100, Math.round((visibleCount / SCRIPT_LINES.length) * 100));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#02120c]">
       <MatrixBackground />
-      
-      <div className="relative w-full max-w-4xl h-[80vh] bg-black/80 backdrop-blur-md rounded-lg shadow-2xl border border-gray-700 flex flex-col overflow-hidden z-10">
-          {/* Fake VS Code Header */}
-          <div className="flex items-center justify-between px-4 py-2 bg-black/40 border-b border-gray-700 text-xs text-gray-400">
-              <div className="flex space-x-2">
-                   <div className="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
-                   <div className="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
-                   <div className="w-3 h-3 rounded-full bg-[#27c93f]"></div>
-              </div>
-              <div>programmer_alvin@system: ~/projects/jasper  —  bash</div>
-              <div className="hidden sm:block">UTF-8</div>
-          </div>
 
-          {/* Terminal Content */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 md:p-8 font-mono text-sm md:text-lg leading-snug">
-              {lines.map((line, index) => (
-                  <div key={index} className="flex">
-                      <span className="mr-4 text-gray-600 min-w-[20px] select-none text-right">{index + 1}</span>
-                      <span className={line.startsWith(">") ? "text-green-400" : "text-blue-300"}>
-                          {line} 
-                          {index === currentLineIndex && (
-                              <span className="inline-block w-2.5 h-5 ml-1 bg-gray-400 animate-pulse align-middle"></span>
-                          )}
-                      </span>
-                  </div>
-              ))}
+      <div className="relative w-full max-w-3xl h-[70vh] max-h-[540px] bg-[#041710]/92 backdrop-blur-md rounded-2xl shadow-2xl border border-emerald-500/25 flex flex-col overflow-hidden z-10">
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 py-3 bg-[#062218]/90 border-b border-emerald-500/20 text-xs text-emerald-300/80">
+          <span className="font-mono truncate">alvin@tamu-billing: ~/class-of-2026</span>
+          <button
+            type="button"
+            onClick={() => onCompleteRef.current()}
+            className="inline-flex items-center gap-2 text-emerald-200 hover:text-white font-semibold transition-colors"
+          >
+            <span>Skip</span>
+            <i className="fa-solid fa-forward text-[11px]" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Terminal Content */}
+        <div
+          ref={scrollRef}
+          className="flex-1 overflow-y-auto p-5 sm:p-7 font-mono text-xs sm:text-sm md:text-[15px] leading-relaxed space-y-1.5"
+        >
+          {SCRIPT_LINES.slice(0, visibleCount).map((line, index) => {
+            const isReady = line.trim().startsWith('[✓]');
+            const isOffer = line.includes('OFFER ACTIVE');
+            return (
+              <div key={index} className="flex items-start">
+                <span className="mr-3.5 text-emerald-700 min-w-[20px] select-none text-right">
+                  {index + 1}
+                </span>
+                <span
+                  className={
+                    isOffer
+                      ? 'text-lime-300 font-semibold'
+                      : isReady
+                      ? 'text-teal-300'
+                      : 'text-emerald-400'
+                  }
+                >
+                  {line}
+                  {index === visibleCount - 1 && (
+                    <span className="inline-block w-2 h-4 ml-1.5 bg-emerald-400 animate-pulse align-middle" />
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Progress Footer */}
+        <div className="px-5 py-3 bg-[#062218]/90 border-t border-emerald-500/20 flex items-center justify-between gap-4">
+          <div className="flex-1 h-1.5 bg-emerald-950 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-emerald-500 via-green-400 to-teal-400 transition-all duration-150 rounded-full"
+              style={{ width: `${progress}%` }}
+            />
           </div>
+          <span className="font-mono text-xs font-bold text-emerald-300 min-w-[38px] text-right">
+            {progress}%
+          </span>
+        </div>
       </div>
     </div>
   );

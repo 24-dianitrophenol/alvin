@@ -1,66 +1,66 @@
 import { useEffect, useRef } from 'react';
 
 const MatrixBackground = () => {
-    const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
 
-        const columns = Math.floor(width / 20);
-        const drops: number[] = new Array(columns).fill(1);
+    let columns = Math.max(1, Math.floor(width / 22));
+    let drops: number[] = new Array(columns).fill(1);
 
-        const charArray = ['0', '1'];
+    const tokens = ['0', '1', '{', '}', '<', '>', '/', 'JS'];
 
-        const draw = () => {
-            // Semi-transparent black to create fade effect
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, width, height);
+    const draw = () => {
+      ctx.fillStyle = 'rgba(2, 18, 12, 0.08)';
+      ctx.fillRect(0, 0, width, height);
 
-            ctx.fillStyle = '#0F0'; // Green text
-            ctx.font = '15px monospace';
+      ctx.fillStyle = '#10b981';
+      ctx.font = '14px "JetBrains Mono", monospace';
 
-            for (let i = 0; i < drops.length; i++) {
-                const text = charArray[Math.floor(Math.random() * charArray.length)];
-                ctx.fillText(text, i * 20, drops[i] * 20);
+      for (let i = 0; i < drops.length; i++) {
+        const text = tokens[Math.floor(Math.random() * tokens.length)];
+        ctx.fillText(text, i * 22, drops[i] * 22);
 
-                // Reset drop to top randomly
-                if (drops[i] * 20 > height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
+        if (drops[i] * 22 > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
 
-                drops[i]++;
-            }
-        };
+        drops[i]++;
+      }
+    };
 
-        const interval = setInterval(draw, 33);
+    const interval = window.setInterval(draw, 40);
 
-        const handleResize = () => {
-             width = canvas.width = window.innerWidth;
-             height = canvas.height = window.innerHeight;
-        };
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      columns = Math.max(1, Math.floor(width / 22));
+      drops = new Array(columns).fill(1);
+    };
 
-        window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize);
 
-        return () => {
-            clearInterval(interval);
-            window.removeEventListener('resize', handleResize);
-        };
-    }, []);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
-    return (
-        <canvas 
-            ref={canvasRef} 
-            className="fixed inset-0 w-full h-full pointer-events-none"
-            style={{ zIndex: 0 }}
-        />
-    );
+  return (
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 w-full h-full pointer-events-none"
+      style={{ zIndex: 0 }}
+    />
+  );
 };
 
 export default MatrixBackground;

@@ -1,51 +1,35 @@
-import { Sparkles, Image } from 'lucide-react';
+import { NAV_LINKS, type PageView } from '../data/celebrationData';
 
 interface MobileNavigationProps {
-  currentPage: 'congratulations' | 'photos';
-  setCurrentPage: (page: 'congratulations' | 'photos') => void;
+  currentPage: PageView;
+  onNavigate: (page: PageView) => void;
 }
 
-export default function MobileNavigation({ currentPage, setCurrentPage }: MobileNavigationProps) {
+export default function MobileNavigation({ currentPage, onNavigate }: MobileNavigationProps) {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[9999] bg-gradient-to-r from-orange-500 to-rose-500 md:hidden pb-safe shadow-[0_-4px_20px_rgba(244,63,94,0.3)] touch-none">
-      <div className="flex justify-around items-center h-[80px]">
-        {/* Navigation Rail Item */}
-        <button
-          onClick={() => setCurrentPage('congratulations')}
-          className="flex flex-col items-center gap-1 group w-full"
-        >
-          <div className={`
-             flex items-center justify-center w-16 h-8 rounded-full transition-all duration-300
-             ${currentPage === 'congratulations' ? 'bg-white text-orange-600' : 'bg-transparent text-white/70'}
-          `}>
-             <Sparkles 
-                size={24} 
-             />
-          </div>
-          <span className={`text-xs font-medium transition-colors duration-300 ${currentPage === 'congratulations' ? 'text-white font-bold' : 'text-white/70'}`}>
-            Congratulations
-          </span>
-        </button>
-
-        {/* Navigation Rail Item */}
-        <button
-          onClick={() => setCurrentPage('photos')}
-          className="flex flex-col items-center gap-1 group w-full"
-        >
-          <div className={`
-             flex items-center justify-center w-16 h-8 rounded-full transition-all duration-300
-             ${currentPage === 'photos' ? 'bg-white text-rose-600' : 'bg-transparent text-white/70'}
-          `}>
-             <Image 
-                size={24} 
-             />
-          </div>
-          <span className={`text-xs font-medium transition-colors duration-300 ${currentPage === 'photos' ? 'text-white font-bold' : 'text-white/70'}`}>
-            Photos
-          </span>
-        </button>
-
+    <nav
+      aria-label="Mobile navigation"
+      className="fixed bottom-0 left-0 right-0 z-[999] bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 md:hidden pb-safe shadow-[0_-4px_24px_rgba(6,78,59,0.28)]"
+    >
+      <div className="grid grid-cols-5 h-16 px-1.5 items-center">
+        {NAV_LINKS.map((link) => {
+          const isActive = currentPage === link.id;
+          return (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => onNavigate(link.id)}
+              className={`mx-0.5 py-2.5 rounded-full text-xs transition-all duration-200 ${
+                isActive
+                  ? 'bg-white text-emerald-800 font-bold shadow-sm'
+                  : 'text-emerald-50/90 font-medium hover:text-white'
+              }`}
+            >
+              {link.label}
+            </button>
+          );
+        })}
       </div>
-    </div>
+    </nav>
   );
 }

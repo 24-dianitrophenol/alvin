@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
 
 interface Flower {
   id: number;
@@ -10,30 +10,23 @@ interface Flower {
   color: string;
 }
 
+const FLOWER_COLORS = ['#10b981', '#22c55e', '#34d399', '#14b8a6', '#059669', '#6ee7b7'];
+
 export default function FlowerAnimation() {
-  const [flowers, setFlowers] = useState<Flower[]>([]);
-
-  useEffect(() => {
-    const colors = ['#f97316', '#fb923c', '#fdba74', '#fb7185', '#f43f5e', '#fbbf24'];
-    const newFlowers: Flower[] = [];
-
-    for (let i = 0; i < 15; i++) {
-      newFlowers.push({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 60 + 40,
-        delay: Math.random() * 3,
-        duration: Math.random() * 4 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-      });
-    }
-
-    setFlowers(newFlowers);
+  const flowers = useMemo<Flower[]>(() => {
+    return Array.from({ length: 12 }, (_, i) => ({
+      id: i,
+      x: (i * 8.7 + 4) % 94,
+      y: (i * 17.3 + 8) % 90,
+      size: 36 + (i % 4) * 14,
+      delay: (i * 0.65) % 4.5,
+      duration: 6 + (i % 4) * 1.5,
+      color: FLOWER_COLORS[i % FLOWER_COLORS.length],
+    }));
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
       {flowers.map((flower) => (
         <div
           key={flower.id}
@@ -49,49 +42,25 @@ export default function FlowerAnimation() {
             width={flower.size}
             height={flower.size}
             viewBox="0 0 100 100"
-            className="opacity-30"
+            className="opacity-25"
           >
             <g transform="translate(50, 50)">
               {[0, 72, 144, 216, 288].map((angle, index) => (
                 <ellipse
                   key={index}
                   cx="0"
-                  cy="-25"
-                  rx="15"
-                  ry="25"
+                  cy="-24"
+                  rx="13"
+                  ry="22"
                   fill={flower.color}
                   transform={`rotate(${angle})`}
-                  className="animate-pulse"
-                  style={{
-                    animationDelay: `${index * 0.2}s`,
-                    animationDuration: '3s',
-                  }}
                 />
               ))}
-              <circle cx="0" cy="0" r="10" fill="#fbbf24" />
+              <circle cx="0" cy="0" r="9" fill="#a7f3d0" />
             </g>
           </svg>
         </div>
       ))}
-
-      <style>{`
-        @keyframes blossom {
-          0% {
-            transform: scale(0) rotate(0deg);
-            opacity: 0;
-          }
-          50% {
-            opacity: 0.4;
-          }
-          100% {
-            transform: scale(1) rotate(360deg);
-            opacity: 0.3;
-          }
-        }
-        .animate-blossom {
-          animation: blossom 4s ease-out infinite;
-        }
-      `}</style>
     </div>
   );
 }
