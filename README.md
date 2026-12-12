@@ -5,7 +5,7 @@ Celebration and wishes from **Tamu Billing System** honoring **CEO Alvin**, **Ge
 ## Independent Pages
 
 - **Home (`/`)**: Hero celebrating C.E.O Alvin, wishes from Tamu Billing System, and Graduation Week Free System Operations offer with direct sign-up buttons for Tamu Billing System and TamuPOS.
-- **Code (`/code`)**: Interactive React (`CelebrateAlvin.jsx`) and JavaScript (`wordsOfSuccess.js`) code celebration.
+- **Code (`/code`)**: Creative graduation celebration written in code and compiled live to display wishes for the Class of 2026 from Tamu.
 - **Systems (`/systems`)**: Showcases Tamu Billing System, TamuPOS, and SNOAMS System.
 - **Team (`/team`)**: Celebrates graduating Tamu leaders Alvin (CEO), Farid (General Manager), and Joel (HR) alongside the Class of 2026.
 - **Gallery (`/gallery`)**: Pure full-bleed slider and photo grid showcasing all graduation memories.

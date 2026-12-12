@@ -1,59 +1,95 @@
-import { useState, type ReactNode } from 'react';
+import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 
-const REACT_PLAIN_CODE = `import React, { useState } from 'react';
-
-export default function CelebrateAlvin() {
-  const [cheers, setCheers] = useState(2026);
-
-  const profile = {
-    name: "Alvin",
-    role: "Software Engineer & C.E.O",
-    company: "Tamu Billing System | Tamu Tech",
-    stack: ["React", "JavaScript", "TypeScript", "Node.js"],
-    systems: ["Tamu Billing System", "TamuPOS", "SNOAMS"],
-    graduatingTeam: ["Alvin (CEO)", "Farid (General Manager)", "Joel (HR)"],
-    classOf: 2026,
-  };
-
-  return (
-    <GraduationCelebration
-      graduate={profile.name}
-      title={profile.role}
-      theme="green-gradient"
-      offer="Free System Operations — Graduation Week"
-      cheers={cheers}
-      onCelebrate={() => setCheers((c) => c + 1)}
-    />
-  );
-}`;
-
-const JS_SUCCESS_PLAIN_CODE = `// wordsOfSuccess.js — Wishes from Tamu Billing System
+const CELEBRATION_SOURCE = `// Class of 2026 — Graduation Tribute from Tamu
 const celebration = {
-  ceo: "Alvin",
-  generalManager: "Farid",
-  hr: "Joel",
-  from: "Tamu Billing System",
-  systems: ["Tamu Billing System", "TamuPOS", "SNOAMS"],
-  team: ["Alvin (CEO)", "Farid (General Manager)", "Joel (HR)", "Class of 2026"],
-  gradWeekOffer: "Free System Operations All Graduation Week",
+  cohort: "Class of 2026",
+  from: "Tamu",
+  year: 2026,
+  spirit: ["Courage", "Brotherhood", "Resilience", "Excellence"],
+  tributes: [
+    "Every late night and quiet effort built this proud moment.",
+    "Throw your caps high — a bright new horizon opens today.",
+    "Carry your dreams boldly and lift others as you climb.",
+    "Forever proud of every graduate in the Class of 2026!",
+  ],
 };
 
-const wordsOfSuccess = [
-  "Every bug debugged became a stepping stone to mastery.",
-  "Dream in architecture, ship in React, scale with purpose.",
-  "True success is building systems that empower people.",
-  "Congratulations Alvin (CEO), Farid (GM), Joel (HR) & Class of 2026!",
-];
-
-function celebrateSuccess({ ceo, from, systems, gradWeekOffer }) {
-  wordsOfSuccess.forEach((quote, i) => {
-    console.log(\`[0\${i + 1}] \${quote}\`);
-  });
-
-  return \`Wishes from \${from} to C.E.O \${ceo} — \${systems.join(" • ")} (\${gradWeekOffer})\`;
+function centerText(text, width) {
+  const pad = Math.max(0, width - text.length);
+  const left = Math.floor(pad / 2);
+  return " ".repeat(left) + text + " ".repeat(pad - left);
 }
 
-celebrateSuccess(celebration);`;
+function buildTribute(event) {
+  const width = 44;
+  const rule = "═".repeat(width);
+  const header = [
+    \`╔\${rule}╗\`,
+    \`║\${centerText(\`CONGRATULATIONS \${event.cohort.toUpperCase()}!\`, width)}║\`,
+    \`║\${centerText(\`Warm Graduation Wishes from \${event.from}\`, width)}║\`,
+    \`╚\${rule}╝\`,
+  ];
+
+  const verses = event.tributes.map((line, i) => \`[0\${i + 1}] \${line}\`);
+  const stars = event.spirit.map((word) => \`★ \${word}\`).join("  ");
+
+  return [
+    ...header, "", ...verses, "", stars,
+    \`Cheers to \${event.cohort} — With love & pride from \${event.from}!\`,
+  ];
+}
+
+buildTribute(celebration).forEach((line) => console.log(line));`;
+
+function fallbackRunTribute(): string[] {
+  const cohort = 'Class of 2026';
+  const from = 'Tamu';
+  const spirit = ['Courage', 'Brotherhood', 'Resilience', 'Excellence'];
+  const tributes = [
+    'Every late night and quiet effort built this proud moment.',
+    'Throw your caps high — a bright new horizon opens today.',
+    'Carry your dreams boldly and lift others as you climb.',
+    'Forever proud of every graduate in the Class of 2026!',
+  ];
+  const centerText = (text: string, width: number) => {
+    const pad = Math.max(0, width - text.length);
+    const left = Math.floor(pad / 2);
+    return ' '.repeat(left) + text + ' '.repeat(pad - left);
+  };
+  const width = 44;
+  const rule = '═'.repeat(width);
+  return [
+    `╔${rule}╗`,
+    `║${centerText(`CONGRATULATIONS ${cohort.toUpperCase()}!`, width)}║`,
+    `║${centerText(`Warm Graduation Wishes from ${from}`, width)}║`,
+    `╚${rule}╝`,
+    '',
+    ...tributes.map((line, i) => `[0${i + 1}] ${line}`),
+    '',
+    spirit.map((word) => `★ ${word}`).join('  '),
+    `Cheers to ${cohort} — With love & pride from ${from}!`,
+  ];
+}
+
+function compileAndExecute(source: string): { lines: string[]; durationMs: number } {
+  const start = performance.now();
+  const captured: string[] = [];
+  const sandboxConsole = {
+    log: (...args: unknown[]) => {
+      captured.push(args.map((arg) => String(arg)).join(' '));
+    },
+  };
+
+  try {
+    const compiled = new Function('console', source);
+    compiled(sandboxConsole);
+  } catch {
+    captured.push(...fallbackRunTribute());
+  }
+
+  const elapsed = Math.max(1, Math.round((performance.now() - start) * 10) / 10);
+  return { lines: captured, durationMs: elapsed };
+}
 
 function CodeLine({ num, children }: { num: number; children: ReactNode }) {
   return (
@@ -61,342 +97,439 @@ function CodeLine({ num, children }: { num: number; children: ReactNode }) {
       <span className="w-8 shrink-0 select-none text-right pr-3 text-emerald-500/40 text-xs pt-[2px]">
         {num}
       </span>
-      <span className="whitespace-pre font-mono text-[12.5px] sm:text-[13px]">{children}</span>
+      <span className="whitespace-pre font-mono text-[12px] sm:text-[13px]">{children}</span>
     </div>
   );
 }
 
-export default function CodeCelebrationSection() {
-  const [cheers, setCheers] = useState(2026);
-  const [copiedCard, setCopiedCard] = useState<'react' | 'js' | null>(null);
-  const [consoleLogs, setConsoleLogs] = useState<string[]>([
-    '[01] Every bug debugged became a stepping stone to mastery.',
-    '[02] Dream in architecture, ship in React, scale with purpose.',
-    'Wishes from Tamu Billing System to C.E.O Alvin & Class of 2026!',
-  ]);
-  const [isRunning, setIsRunning] = useState(false);
+type CompileStatus = 'compiling' | 'compiled';
 
-  const handleCopy = async (card: 'react' | 'js', text: string) => {
+export default function CodeCelebrationSection() {
+  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<CompileStatus>('compiling');
+  const [compileMs, setCompileMs] = useState<number>(1);
+  const [buildSteps, setBuildSteps] = useState<string[]>([]);
+  const [outputLines, setOutputLines] = useState<string[]>([]);
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
+
+  const runCompile = useCallback(() => {
+    clearTimers();
+    setStatus('compiling');
+    setBuildSteps(['> Parsing celebrate2026...']);
+    setOutputLines([]);
+
+    const { lines, durationMs } = compileAndExecute(CELEBRATION_SOURCE);
+    setCompileMs(durationMs);
+
+    const schedule = (fn: () => void, delay: number) => {
+      const id = window.setTimeout(fn, delay);
+      timersRef.current.push(id);
+    };
+
+    schedule(() => {
+      setBuildSteps((prev) => [
+        ...prev,
+        `> Compiled cleanly in ${durationMs}ms (0 errors, 0 warnings)`,
+      ]);
+    }, 240);
+
+    schedule(() => {
+      setBuildSteps((prev) => [...prev, '> Running buildTribute(celebration)...']);
+    }, 480);
+
+    lines.forEach((line, idx) => {
+      schedule(() => {
+        setOutputLines((prev) => [...prev, line]);
+        if (idx === lines.length - 1) {
+          setStatus('compiled');
+        }
+      }, 640 + idx * 95);
+    });
+  }, [clearTimers]);
+
+  useEffect(() => {
+    runCompile();
+    return () => clearTimers();
+  }, [runCompile, clearTimers]);
+
+  const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
-      setCopiedCard(card);
-      window.setTimeout(() => setCopiedCard(null), 2000);
+      await navigator.clipboard.writeText(CELEBRATION_SOURCE);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
       /* ignore clipboard fallback */
     }
   };
 
-  const runSuccessScript = () => {
-    if (isRunning) return;
-    setIsRunning(true);
-    setConsoleLogs([]);
-
-    const output = [
-      '> node wordsOfSuccess.js',
-      '[01] Every bug debugged became a stepping stone to mastery.',
-      '[02] Dream in architecture, ship in React, scale with purpose.',
-      '[03] True success is building systems that empower people.',
-      '[04] Congratulations Alvin (CEO), Farid (GM), Joel (HR) & Class of 2026!',
-      'Offer: Free System Operations All Graduation Week on TamuPOS & Tamu Billing System.',
-    ];
-
-    output.forEach((line, idx) => {
-      window.setTimeout(() => {
-        setConsoleLogs((prev) => [...prev, line]);
-        if (idx === output.length - 1) {
-          setIsRunning(false);
-        }
-      }, idx * 220);
-    });
-  };
-
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
-      {/* LEFT CARD: React Code Language */}
+      {/* LEFT PANEL: Creative Class of 2026 Source Code */}
       <div className="flex flex-col rounded-3xl overflow-hidden bg-[#061812] text-emerald-50 border border-emerald-500/25 shadow-xl shadow-emerald-950/10">
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#092119] border-b border-emerald-500/20">
           <div className="flex items-center gap-2.5 min-w-0">
-            <i className="fa-brands fa-react text-emerald-400 text-lg shrink-0" aria-hidden="true" />
+            <i className="fa-solid fa-code text-emerald-400 text-base shrink-0" aria-hidden="true" />
             <span className="font-mono text-xs sm:text-sm font-semibold text-emerald-100 truncate">
-              CelebrateAlvin.jsx
+              celebrate2026
             </span>
             <span className="hidden sm:inline font-mono text-[11px] text-emerald-400/80">
-              React
+              Source
             </span>
           </div>
 
           <button
             type="button"
-            onClick={() => handleCopy('react', REACT_PLAIN_CODE)}
+            onClick={handleCopy}
             className="inline-flex items-center gap-1.5 text-emerald-200 hover:text-white text-xs font-medium transition-colors shrink-0"
-            aria-label="Copy React code"
+            aria-label="Copy source code"
           >
             <i
-              className={copiedCard === 'react' ? 'fa-solid fa-check text-emerald-400' : 'fa-regular fa-copy'}
+              className={copied ? 'fa-solid fa-check text-emerald-400' : 'fa-regular fa-copy'}
               aria-hidden="true"
             />
-            <span>{copiedCard === 'react' ? 'Copied' : 'Copy'}</span>
-          </button>
-        </div>
-
-        <div className="p-4 sm:p-6 overflow-x-auto flex-1">
-          <CodeLine num={1}>
-            <span className="text-emerald-400">import</span>{' '}
-            <span className="text-teal-200">React</span>, {'{ '}
-            <span className="text-lime-300">useState</span>
-            {' } '}
-            <span className="text-emerald-400">from</span>{' '}
-            <span className="text-amber-300">&apos;react&apos;</span>;
-          </CodeLine>
-          <CodeLine num={2}> </CodeLine>
-          <CodeLine num={3}>
-            <span className="text-emerald-400">export default function</span>{' '}
-            <span className="text-cyan-300 font-semibold">CelebrateAlvin</span>() {'{'}
-          </CodeLine>
-          <CodeLine num={4}>
-            {'  '}
-            <span className="text-emerald-400">const</span> [
-            <span className="text-teal-200">cheers</span>,{' '}
-            <span className="text-cyan-300">setCheers</span>] ={' '}
-            <span className="text-lime-300">useState</span>(
-            <span className="text-amber-300 font-bold">{cheers}</span>);
-          </CodeLine>
-          <CodeLine num={5}> </CodeLine>
-          <CodeLine num={6}>
-            {'  '}
-            <span className="text-emerald-400">const</span>{' '}
-            <span className="text-teal-100">profile</span> = {'{'}
-          </CodeLine>
-          <CodeLine num={7}>
-            {'    '}
-            <span className="text-emerald-300">name</span>:{' '}
-            <span className="text-amber-300">&quot;Alvin&quot;</span>,
-          </CodeLine>
-          <CodeLine num={8}>
-            {'    '}
-            <span className="text-emerald-300">role</span>:{' '}
-            <span className="text-amber-300">&quot;Software Engineer &amp; C.E.O&quot;</span>,
-          </CodeLine>
-          <CodeLine num={9}>
-            {'    '}
-            <span className="text-emerald-300">company</span>:{' '}
-            <span className="text-amber-300">&quot;Tamu Billing System | Tamu Tech&quot;</span>,
-          </CodeLine>
-          <CodeLine num={10}>
-            {'    '}
-            <span className="text-emerald-300">stack</span>: [
-            <span className="text-amber-300">&quot;React&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;JavaScript&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;TypeScript&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;Node.js&quot;</span>],
-          </CodeLine>
-          <CodeLine num={11}>
-            {'    '}
-            <span className="text-emerald-300">systems</span>: [
-            <span className="text-amber-300">&quot;Tamu Billing&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;TamuPOS&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;SNOAMS&quot;</span>],
-          </CodeLine>
-          <CodeLine num={12}>
-            {'    '}
-            <span className="text-emerald-300">team</span>: [
-            <span className="text-amber-300">&quot;Alvin (CEO)&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;Farid (GM)&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;Joel (HR)&quot;</span>],
-          </CodeLine>
-          <CodeLine num={13}>{'  }'};</CodeLine>
-          <CodeLine num={14}> </CodeLine>
-          <CodeLine num={15}>
-            {'  '}
-            <span className="text-emerald-400">return</span> (
-          </CodeLine>
-          <CodeLine num={16}>
-            {'    '}&lt;<span className="text-cyan-300 font-semibold">GraduationCelebration</span>
-          </CodeLine>
-          <CodeLine num={17}>
-            {'      '}
-            <span className="text-lime-300">graduate</span>={'{'}
-            <span className="text-teal-100">profile.name</span>
-            {'}'}
-          </CodeLine>
-          <CodeLine num={18}>
-            {'      '}
-            <span className="text-lime-300">title</span>={'{'}
-            <span className="text-teal-100">profile.role</span>
-            {'}'}
-          </CodeLine>
-          <CodeLine num={19}>
-            {'      '}
-            <span className="text-lime-300">theme</span>=
-            <span className="text-amber-300">&quot;green-gradient&quot;</span>
-          </CodeLine>
-          <CodeLine num={20}>
-            {'      '}
-            <span className="text-lime-300">cheers</span>={'{'}
-            <span className="text-amber-300 font-bold">{cheers}</span>
-            {'}'}
-          </CodeLine>
-          <CodeLine num={21}>{'    '}/&gt;</CodeLine>
-          <CodeLine num={22}>{'  '});</CodeLine>
-          <CodeLine num={23}>{'}'}</CodeLine>
-        </div>
-
-        <div className="px-5 py-3.5 bg-[#092119] border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-xs text-emerald-300">
-            React State: <strong className="text-white">cheers = {cheers}</strong>
-          </span>
-          <button
-            type="button"
-            onClick={() => setCheers((c) => c + 1)}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs transition-all active:scale-95"
-          >
-            <i className="fa-solid fa-champagne-glasses" aria-hidden="true" />
-            <span>setCheers(+1)</span>
-          </button>
-        </div>
-      </div>
-
-      {/* RIGHT CARD: Words of Success in JavaScript */}
-      <div className="flex flex-col rounded-3xl overflow-hidden bg-[#061812] text-emerald-50 border border-emerald-500/25 shadow-xl shadow-emerald-950/10">
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#092119] border-b border-emerald-500/20">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <i className="fa-brands fa-js text-amber-300 text-lg shrink-0" aria-hidden="true" />
-            <span className="font-mono text-xs sm:text-sm font-semibold text-amber-100 truncate">
-              wordsOfSuccess.js
-            </span>
-            <span className="hidden sm:inline font-mono text-[11px] text-amber-300/80">
-              JavaScript
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => handleCopy('js', JS_SUCCESS_PLAIN_CODE)}
-            className="inline-flex items-center gap-1.5 text-emerald-200 hover:text-white text-xs font-medium transition-colors shrink-0"
-            aria-label="Copy JavaScript code"
-          >
-            <i
-              className={copiedCard === 'js' ? 'fa-solid fa-check text-emerald-400' : 'fa-regular fa-copy'}
-              aria-hidden="true"
-            />
-            <span>{copiedCard === 'js' ? 'Copied' : 'Copy'}</span>
+            <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
 
         <div className="p-4 sm:p-6 overflow-x-auto flex-1">
           <CodeLine num={1}>
             <span className="text-emerald-500/75 italic">
-              {'// Words of Success — JavaScript Edition'}
+              {'// Class of 2026 — Graduation Tribute from Tamu'}
             </span>
           </CodeLine>
           <CodeLine num={2}>
             <span className="text-emerald-400">const</span>{' '}
-            <span className="text-teal-100">wordsOfSuccess</span> = [
+            <span className="text-teal-100">celebration</span> = {'{'}
           </CodeLine>
           <CodeLine num={3}>
             {'  '}
-            <span className="text-amber-300">
-              &quot;Every bug debugged became a stepping stone to mastery.&quot;
-            </span>
-            ,
+            <span className="text-emerald-300">cohort</span>:{' '}
+            <span className="text-amber-300">&quot;Class of 2026&quot;</span>,
           </CodeLine>
           <CodeLine num={4}>
             {'  '}
-            <span className="text-amber-300">
-              &quot;Dream in architecture, ship in React, scale with purpose.&quot;
-            </span>
-            ,
+            <span className="text-emerald-300">from</span>:{' '}
+            <span className="text-amber-300">&quot;Tamu&quot;</span>,
           </CodeLine>
           <CodeLine num={5}>
             {'  '}
-            <span className="text-amber-300">
-              &quot;True success is building systems that empower people.&quot;
-            </span>
-            ,
+            <span className="text-emerald-300">year</span>:{' '}
+            <span className="text-lime-300">2026</span>,
           </CodeLine>
           <CodeLine num={6}>
             {'  '}
+            <span className="text-emerald-300">spirit</span>: [
+            <span className="text-amber-300">&quot;Courage&quot;</span>,{' '}
+            <span className="text-amber-300">&quot;Brotherhood&quot;</span>,{' '}
+            <span className="text-amber-300">&quot;Resilience&quot;</span>,{' '}
+            <span className="text-amber-300">&quot;Excellence&quot;</span>],
+          </CodeLine>
+          <CodeLine num={7}>
+            {'  '}
+            <span className="text-emerald-300">tributes</span>: [
+          </CodeLine>
+          <CodeLine num={8}>
+            {'    '}
             <span className="text-amber-300">
-              &quot;Congratulations Alvin (CEO), Farid (GM), Joel (HR) &amp; Class of 2026!&quot;
+              &quot;Every late night and quiet effort built this proud moment.&quot;
             </span>
             ,
           </CodeLine>
-          <CodeLine num={7}>];</CodeLine>
-          <CodeLine num={8}> </CodeLine>
           <CodeLine num={9}>
-            <span className="text-emerald-400">function</span>{' '}
-            <span className="text-cyan-300 font-semibold">celebrateSuccess</span>(
-            <span className="text-lime-300">ceo</span>,{' '}
-            <span className="text-lime-300">systems</span>) {'{'}
+            {'    '}
+            <span className="text-amber-300">
+              &quot;Throw your caps high — a bright new horizon opens today.&quot;
+            </span>
+            ,
           </CodeLine>
           <CodeLine num={10}>
-            {'  '}
-            <span className="text-teal-100">wordsOfSuccess</span>.
-            <span className="text-cyan-300">forEach</span>((
-            <span className="text-lime-300">quote</span>,{' '}
-            <span className="text-lime-300">i</span>) =&gt; {'{'}
+            {'    '}
+            <span className="text-amber-300">
+              &quot;Carry your dreams boldly and lift others as you climb.&quot;
+            </span>
+            ,
           </CodeLine>
           <CodeLine num={11}>
             {'    '}
-            <span className="text-teal-200">console</span>.
-            <span className="text-cyan-300">log</span>(
-            <span className="text-amber-300">{'`[0${i + 1}] ${quote}`'}</span>);
+            <span className="text-amber-300">
+              &quot;Forever proud of every graduate in the Class of 2026!&quot;
+            </span>
+            ,
           </CodeLine>
-          <CodeLine num={12}>{'  }'});</CodeLine>
-          <CodeLine num={13}>
+          <CodeLine num={12}>{'  '}],</CodeLine>
+          <CodeLine num={13}>{'};'}</CodeLine>
+          <CodeLine num={14}> </CodeLine>
+          <CodeLine num={15}>
+            <span className="text-emerald-400">function</span>{' '}
+            <span className="text-cyan-300 font-semibold">centerText</span>(
+            <span className="text-lime-300">text</span>,{' '}
+            <span className="text-lime-300">width</span>) {'{'}
+          </CodeLine>
+          <CodeLine num={16}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">pad</span> ={' '}
+            <span className="text-teal-200">Math</span>.
+            <span className="text-cyan-300">max</span>(
+            <span className="text-lime-300">0</span>,{' '}
+            <span className="text-lime-300">width</span> -{' '}
+            <span className="text-lime-300">text</span>.length);
+          </CodeLine>
+          <CodeLine num={17}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">left</span> ={' '}
+            <span className="text-teal-200">Math</span>.
+            <span className="text-cyan-300">floor</span>(
+            <span className="text-teal-100">pad</span> /{' '}
+            <span className="text-lime-300">2</span>);
+          </CodeLine>
+          <CodeLine num={18}>
             {'  '}
             <span className="text-emerald-400">return</span>{' '}
-            <span className="text-amber-300">
-              {'`Wishes from Tamu Billing to C.E.O ${ceo} — ${systems.join(" • ")}`'}
-            </span>
-            ;
+            <span className="text-amber-300">&quot; &quot;</span>.
+            <span className="text-cyan-300">repeat</span>(
+            <span className="text-teal-100">left</span>) +{' '}
+            <span className="text-lime-300">text</span> +{' '}
+            <span className="text-amber-300">&quot; &quot;</span>.
+            <span className="text-cyan-300">repeat</span>(
+            <span className="text-teal-100">pad</span> -{' '}
+            <span className="text-teal-100">left</span>);
           </CodeLine>
-          <CodeLine num={14}>{'}'}</CodeLine>
-          <CodeLine num={15}> </CodeLine>
-          <CodeLine num={16}>
-            <span className="text-cyan-300 font-semibold">celebrateSuccess</span>(
-            <span className="text-amber-300">&quot;Alvin&quot;</span>, [
-            <span className="text-amber-300">&quot;Tamu Billing&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;TamuPOS&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;SNOAMS&quot;</span>]);
+          <CodeLine num={19}>{'}'}</CodeLine>
+          <CodeLine num={20}> </CodeLine>
+          <CodeLine num={21}>
+            <span className="text-emerald-400">function</span>{' '}
+            <span className="text-cyan-300 font-semibold">buildTribute</span>(
+            <span className="text-lime-300">event</span>) {'{'}
+          </CodeLine>
+          <CodeLine num={22}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">width</span> ={' '}
+            <span className="text-lime-300">44</span>;
+          </CodeLine>
+          <CodeLine num={23}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">rule</span> ={' '}
+            <span className="text-amber-300">&quot;═&quot;</span>.
+            <span className="text-cyan-300">repeat</span>(
+            <span className="text-teal-100">width</span>);
+          </CodeLine>
+          <CodeLine num={24}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">header</span> = [
+          </CodeLine>
+          <CodeLine num={25}>
+            {'    '}
+            <span className="text-amber-300">{'`╔${rule}╗`'}</span>,
+          </CodeLine>
+          <CodeLine num={26}>
+            {'    '}
+            <span className="text-amber-300">
+              {'`║${centerText(`CONGRATULATIONS ${event.cohort.toUpperCase()}!`, width)}║`'}
+            </span>
+            ,
+          </CodeLine>
+          <CodeLine num={27}>
+            {'    '}
+            <span className="text-amber-300">
+              {'`║${centerText(`Warm Graduation Wishes from ${event.from}`, width)}║`'}
+            </span>
+            ,
+          </CodeLine>
+          <CodeLine num={28}>
+            {'    '}
+            <span className="text-amber-300">{'`╚${rule}╝`'}</span>,
+          </CodeLine>
+          <CodeLine num={29}>{'  '}];</CodeLine>
+          <CodeLine num={30}> </CodeLine>
+          <CodeLine num={31}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">verses</span> ={' '}
+            <span className="text-lime-300">event</span>.tributes.
+            <span className="text-cyan-300">map</span>((
+            <span className="text-lime-300">line</span>,{' '}
+            <span className="text-lime-300">i</span>) =&gt;{' '}
+            <span className="text-amber-300">{'`[0${i + 1}] ${line}`'}</span>);
+          </CodeLine>
+          <CodeLine num={32}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">stars</span> ={' '}
+            <span className="text-lime-300">event</span>.spirit.
+            <span className="text-cyan-300">map</span>((
+            <span className="text-lime-300">word</span>) =&gt;{' '}
+            <span className="text-amber-300">{'`★ ${word}`'}</span>).
+            <span className="text-cyan-300">join</span>(
+            <span className="text-amber-300">&quot;  &quot;</span>);
+          </CodeLine>
+          <CodeLine num={33}> </CodeLine>
+          <CodeLine num={34}>
+            {'  '}
+            <span className="text-emerald-400">return</span> [
+          </CodeLine>
+          <CodeLine num={35}>
+            {'    '}...<span className="text-teal-100">header</span>,{' '}
+            <span className="text-amber-300">&quot;&quot;</span>, ...
+            <span className="text-teal-100">verses</span>,{' '}
+            <span className="text-amber-300">&quot;&quot;</span>,{' '}
+            <span className="text-teal-100">stars</span>,
+          </CodeLine>
+          <CodeLine num={36}>
+            {'    '}
+            <span className="text-amber-300">
+              {'`Cheers to ${event.cohort} — With love & pride from ${event.from}!`'}
+            </span>
+            ,
+          </CodeLine>
+          <CodeLine num={37}>{'  '}];</CodeLine>
+          <CodeLine num={38}>{'}'}</CodeLine>
+          <CodeLine num={39}> </CodeLine>
+          <CodeLine num={40}>
+            <span className="text-cyan-300 font-semibold">buildTribute</span>(
+            <span className="text-teal-100">celebration</span>).
+            <span className="text-cyan-300">forEach</span>((
+            <span className="text-lime-300">line</span>) =&gt;{' '}
+            <span className="text-teal-200">console</span>.
+            <span className="text-cyan-300">log</span>(
+            <span className="text-lime-300">line</span>));
           </CodeLine>
         </div>
 
-        <div className="bg-[#04110c] border-t border-emerald-500/20 px-5 py-4">
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 font-semibold">
-              <i className="fa-solid fa-terminal" aria-hidden="true" />
-              <span>Console Output</span>
-            </div>
-            <button
-              type="button"
-              onClick={runSuccessScript}
-              disabled={isRunning}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-400 hover:from-emerald-400 hover:to-green-300 disabled:opacity-60 text-slate-950 font-bold text-xs transition-all active:scale-95"
-            >
-              <i
-                className={isRunning ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-play'}
-                aria-hidden="true"
-              />
-              <span>{isRunning ? 'Running' : 'Run Script'}</span>
-            </button>
+        <div className="px-5 py-3.5 bg-[#092119] border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-mono text-xs text-emerald-300/90">
+            Class of 2026 • Tribute from <strong className="text-white">Tamu</strong>
+          </span>
+          <button
+            type="button"
+            onClick={runCompile}
+            disabled={status === 'compiling'}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-60 text-slate-950 font-bold text-xs transition-all active:scale-95"
+          >
+            <i
+              className={status === 'compiling' ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-play'}
+              aria-hidden="true"
+            />
+            <span>{status === 'compiling' ? 'Compiling...' : 'Compile & Run'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* RIGHT PANEL: Live Compiler & Output */}
+      <div className="flex flex-col rounded-3xl overflow-hidden bg-[#061812] text-emerald-50 border border-emerald-500/25 shadow-xl shadow-emerald-950/10">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-[#092119] border-b border-emerald-500/20 gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <i
+              className="fa-solid fa-terminal text-emerald-400 text-base shrink-0"
+              aria-hidden="true"
+            />
+            <span className="font-mono text-xs sm:text-sm font-semibold text-emerald-100 truncate">
+              Compiled Output
+            </span>
           </div>
-          <div className="font-mono text-xs space-y-1 max-h-36 overflow-y-auto text-emerald-100/90">
-            {consoleLogs.map((log, i) => (
+
+          <span
+            className={`inline-flex items-center gap-2 font-mono text-[11px] font-semibold px-3 py-1 rounded-full shrink-0 ${
+              status === 'compiled'
+                ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
+                : 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                status === 'compiled' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'
+              }`}
+            />
+            {status === 'compiled' ? `Compiled • ${compileMs}ms` : 'Compiling...'}
+          </span>
+        </div>
+
+        {/* Compiler Log */}
+        <div className="px-5 py-3.5 bg-[#04110c] border-b border-emerald-500/15 font-mono text-xs space-y-1">
+          {buildSteps.map((step, i) => (
+            <div
+              key={i}
+              className={
+                step.includes('0 errors')
+                  ? 'text-emerald-400 font-semibold'
+                  : 'text-emerald-400/70'
+              }
+            >
+              {step}
+            </div>
+          ))}
+        </div>
+
+        {/* Live Program Output */}
+        <div className="p-5 sm:p-6 overflow-x-auto flex-1 bg-[#05140f] font-mono text-[12px] sm:text-[13px] leading-6">
+          {outputLines.map((line, idx) => {
+            const isBox =
+              line.startsWith('╔') || line.startsWith('║') || line.startsWith('╚');
+            const isStars = line.startsWith('★');
+            const isClosing = line.startsWith('Cheers to');
+            const isVerse = line.startsWith('[0');
+
+            return (
               <div
-                key={i}
+                key={idx}
                 className={
-                  log.startsWith('Offer:') || log.startsWith('Wishes')
-                    ? 'text-lime-300 font-semibold pt-1'
-                    : log.startsWith('>')
-                    ? 'text-emerald-400/70'
-                    : ''
+                  isBox
+                    ? 'whitespace-pre text-emerald-300 font-semibold'
+                    : isStars
+                    ? 'whitespace-pre text-amber-300 font-semibold pt-1'
+                    : isClosing
+                    ? 'whitespace-pre text-lime-300 font-bold pt-1'
+                    : isVerse
+                    ? 'whitespace-pre text-emerald-50/95'
+                    : 'h-3'
                 }
               >
-                {log}
+                {line}
               </div>
-            ))}
+            );
+          })}
+
+          {status === 'compiling' && (
+            <span className="inline-block w-2 h-4 bg-emerald-400 animate-pulse mt-1" />
+          )}
+        </div>
+
+        {/* Output Footer */}
+        <div className="px-5 py-3.5 bg-[#092119] border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 font-mono text-xs text-emerald-300/90">
+            <i
+              className={
+                status === 'compiled'
+                  ? 'fa-solid fa-circle-check text-emerald-400'
+                  : 'fa-solid fa-gear fa-spin text-amber-300'
+              }
+              aria-hidden="true"
+            />
+            <span>
+              {status === 'compiled'
+                ? 'Build succeeded — Exit code 0'
+                : 'Compiling graduation tribute...'}
+            </span>
           </div>
+
+          <button
+            type="button"
+            onClick={runCompile}
+            disabled={status === 'compiling'}
+            className="inline-flex items-center gap-1.5 text-emerald-200 hover:text-white disabled:opacity-50 font-mono text-xs font-semibold transition-colors"
+          >
+            <i className="fa-solid fa-rotate-right" aria-hidden="true" />
+            <span>Recompile</span>
+          </button>
         </div>
       </div>
     </div>

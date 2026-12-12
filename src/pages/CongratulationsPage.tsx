@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TypewriterText from '../components/TypewriterText';
 import { ALVIN_INFO, type PageView } from '../data/celebrationData';
 
@@ -8,10 +8,39 @@ interface CongratulationsPageProps {
 
 export default function CongratulationsPage({ onNavigate }: CongratulationsPageProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIsVisible(true), 60);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          videoEl.muted = false;
+          const playPromise = videoEl.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              // Browser requires a user interaction before playing with sound;
+              // native controls let the visitor start playback with full audio.
+            });
+          }
+        } else if (!videoEl.paused) {
+          videoEl.pause();
+        }
+      },
+      { threshold: 0.45 }
+    );
+
+    observer.observe(videoEl);
+    return () => observer.disconnect();
   }, []);
 
   const whatsappHref = `https://wa.me/${ALVIN_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -81,8 +110,8 @@ export default function CongratulationsPage({ onNavigate }: CongratulationsPageP
                 onClick={() => onNavigate('code')}
                 className="inline-flex items-center gap-2 hover:text-emerald-700 transition-colors"
               >
-                <i className="fa-brands fa-react text-emerald-600" aria-hidden="true" />
-                <span>React &amp; JS Words of Success</span>
+                <i className="fa-solid fa-code text-emerald-600" aria-hidden="true" />
+                <span>Class of 2026 in Code</span>
               </button>
               <button
                 type="button"
@@ -169,6 +198,69 @@ export default function CongratulationsPage({ onNavigate }: CongratulationsPageP
                 <span>Sign Up — TamuPOS</span>
                 <i className="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-200" aria-hidden="true" />
               </a>
+            </div>
+          </div>
+        </section>
+
+        {/* THANKFULNESS & PRAISE TO GOD */}
+        <section className="relative rounded-[2rem] bg-white/90 border border-emerald-200/80 shadow-xl shadow-emerald-950/5 p-7 sm:p-11 lg:p-14 text-center overflow-hidden">
+          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[28rem] h-48 rounded-full bg-gradient-to-r from-emerald-200/45 via-teal-100/40 to-amber-100/40 blur-3xl" />
+
+          <div className="relative max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs sm:text-sm font-bold tracking-wide mb-5">
+              <i className="fa-solid fa-hands-praying text-emerald-600" aria-hidden="true" />
+              <span>Gratitude &amp; Thanksgiving to God</span>
+            </div>
+
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mb-4">
+              All Glory to God for{' '}
+              <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500 bg-clip-text text-transparent">
+                Every Victory
+              </span>
+            </h2>
+
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-7">
+              We thank God for His goodness and for everything He has made possible — celebrating
+              the success of every graduating student in the{' '}
+              <strong className="text-slate-900">Class of 2026</strong>, and giving Him all the
+              praise for <strong className="text-emerald-700">Tamu</strong> and every software and
+              system we have built.
+            </p>
+
+            <blockquote className="rounded-2xl bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/80 border border-emerald-200/70 px-6 py-5 sm:px-8 sm:py-6">
+              <p className="text-base sm:text-lg font-semibold italic text-emerald-950 leading-relaxed">
+                &ldquo;I will give thanks to you, LORD, with all my heart; I will tell of all your
+                wonderful deeds.&rdquo;
+              </p>
+              <footer className="mt-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-700">
+                — Psalm 9:1
+              </footer>
+            </blockquote>
+          </div>
+        </section>
+
+        {/* FEATURED VIDEO AT BOTTOM OF HOME PAGE — TEXT OUTSIDE CURVED CONTAINER */}
+        <section className="max-w-4xl mx-auto">
+          <div className="text-center mb-6">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
+              Alvin{' '}
+              <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500 bg-clip-text text-transparent">
+                The Voice of Computing
+              </span>
+            </h2>
+          </div>
+
+          <div className="relative">
+            <div className="absolute -inset-3 bg-gradient-to-br from-emerald-400/30 via-green-300/20 to-teal-400/30 rounded-[2.5rem] blur-2xl -z-10" />
+            <div className="aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl shadow-emerald-950/15 border-4 border-white bg-emerald-950">
+              <video
+                ref={videoRef}
+                src="/20261210_094021.mp4#t=0.1"
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover block"
+              />
             </div>
           </div>
         </section>
