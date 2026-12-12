@@ -11,7 +11,7 @@ export default function CelebrateAlvin() {
     company: "Tamu Billing System | Tamu Tech",
     stack: ["React", "JavaScript", "TypeScript", "Node.js"],
     systems: ["Tamu Billing System", "TamuPOS", "SNOAMS"],
-    graduatingTeam: ["Alvin", "Joel", "Farid"],
+    graduatingTeam: ["Alvin (CEO)", "Farid (General Manager)", "Joel (HR)"],
     classOf: 2026,
   };
 
@@ -30,9 +30,11 @@ export default function CelebrateAlvin() {
 const JS_SUCCESS_PLAIN_CODE = `// wordsOfSuccess.js — Wishes from Tamu Billing System
 const celebration = {
   ceo: "Alvin",
+  generalManager: "Farid",
+  hr: "Joel",
   from: "Tamu Billing System",
   systems: ["Tamu Billing System", "TamuPOS", "SNOAMS"],
-  team: ["Alvin", "Joel", "Farid", "Class of 2026"],
+  team: ["Alvin (CEO)", "Farid (General Manager)", "Joel (HR)", "Class of 2026"],
   gradWeekOffer: "Free System Operations All Graduation Week",
 };
 
@@ -40,7 +42,7 @@ const wordsOfSuccess = [
   "Every bug debugged became a stepping stone to mastery.",
   "Dream in architecture, ship in React, scale with purpose.",
   "True success is building systems that empower people.",
-  "Congratulations Alvin, Joel, Farid & Class of 2026!",
+  "Congratulations Alvin (CEO), Farid (GM), Joel (HR) & Class of 2026!",
 ];
 
 function celebrateSuccess({ ceo, from, systems, gradWeekOffer }) {
@@ -94,7 +96,7 @@ export default function CodeCelebrationSection() {
       '[01] Every bug debugged became a stepping stone to mastery.',
       '[02] Dream in architecture, ship in React, scale with purpose.',
       '[03] True success is building systems that empower people.',
-      '[04] Congratulations Alvin, Joel, Farid & Class of 2026!',
+      '[04] Congratulations Alvin (CEO), Farid (GM), Joel (HR) & Class of 2026!',
       'Offer: Free System Operations All Graduation Week on TamuPOS & Tamu Billing System.',
     ];
 
@@ -198,9 +200,9 @@ export default function CodeCelebrationSection() {
           <CodeLine num={12}>
             {'    '}
             <span className="text-emerald-300">team</span>: [
-            <span className="text-amber-300">&quot;Alvin&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;Joel&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;Farid&quot;</span>],
+            <span className="text-amber-300">&quot;Alvin (CEO)&quot;</span>,{' '}
+            <span className="text-amber-300">&quot;Farid (GM)&quot;</span>,{' '}
+            <span className="text-amber-300">&quot;Joel (HR)&quot;</span>],
           </CodeLine>
           <CodeLine num={13}>{'  }'};</CodeLine>
           <CodeLine num={14}> </CodeLine>
@@ -315,7 +317,7 @@ export default function CodeCelebrationSection() {
           <CodeLine num={6}>
             {'  '}
             <span className="text-amber-300">
-              &quot;Congratulations Alvin, Joel, Farid &amp; Class of 2026!&quot;
+              &quot;Congratulations Alvin (CEO), Farid (GM), Joel (HR) &amp; Class of 2026!&quot;
             </span>
             ,
           </CodeLine>

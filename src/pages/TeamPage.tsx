@@ -10,19 +10,21 @@ export default function TeamPage({ onNavigate }: TeamPageProps) {
       <div className="max-w-7xl mx-auto">
         <div className="max-w-3xl mb-12">
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mb-3">
-            Alvin, Joel, Farid &amp;{' '}
+            Alvin, Farid, Joel &amp;{' '}
             <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500 bg-clip-text text-transparent">
               Class of 2026
             </span>
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Celebrating our three graduating Tamu Tech leaders — <strong className="text-slate-900">Alvin</strong>,{' '}
-            <strong className="text-slate-900">Joel</strong>, and <strong className="text-slate-900">Farid</strong> —
-            and sending warm wishes from Tamu Billing System to every fellow graduate in the Class of 2026.
+            Celebrating our three graduating Tamu leaders — CEO{' '}
+            <strong className="text-slate-900">Alvin</strong>, General Manager{' '}
+            <strong className="text-slate-900">Farid</strong>, and HR{' '}
+            <strong className="text-slate-900">Joel</strong> — and sending warm wishes from Tamu
+            Billing System to every fellow graduate in the Class of 2026.
           </p>
         </div>
 
-        {/* Graduating Tamu Tech Trio ONLY: Alvin, Joel, Farid */}
+        {/* Graduating Tamu Leadership Trio: Alvin (CEO), Farid (General Manager), Joel (HR) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-16">
           {GRADUATING_TEAM.map((member) => (
             <article

@@ -48,7 +48,7 @@ export default function PhotosPage() {
             </span>
           </h1>
           <p className="text-sm sm:text-base text-slate-600">
-            Alvin, Joel, Farid &amp; Class of 2026 graduation memories.
+            Alvin (CEO), Farid (General Manager), Joel (HR) &amp; Class of 2026 graduation memories.
           </p>
         </div>
 

@@ -15,7 +15,7 @@ export default function CongratulationsPage({ onNavigate }: CongratulationsPageP
   }, []);
 
   const whatsappHref = `https://wa.me/${ALVIN_INFO.whatsappNumber}?text=${encodeURIComponent(
-    'Congratulations C.E.O Alvin! Wishing you, Joel, Farid, Tamu Billing System & the Class of 2026 continued success!'
+    'Congratulations CEO Alvin, General Manager Farid & HR Joel! Wishing the Tamu team & the Class of 2026 continued success!'
   )}`;
 
   return (
@@ -46,9 +46,10 @@ export default function CongratulationsPage({ onNavigate }: CongratulationsPageP
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-              Tamu Billing System proudly celebrates our C.E.O <strong className="text-slate-900">Alvin</strong>,
-              alongside <strong className="text-slate-900">Joel</strong>, <strong className="text-slate-900">Farid</strong>,
-              and every member of the <strong className="text-emerald-700">Class of 2026</strong>. Here is to the memories
+              Tamu Billing System proudly celebrates our CEO <strong className="text-slate-900">Alvin</strong>,
+              alongside General Manager <strong className="text-slate-900">Farid</strong>, HR{' '}
+              <strong className="text-slate-900">Joel</strong>, and every member of the{' '}
+              <strong className="text-emerald-700">Class of 2026</strong>. Here is to the memories
               we built, the systems we engineered, and the bright chapters ahead.
             </p>
 
@@ -97,7 +98,7 @@ export default function CongratulationsPage({ onNavigate }: CongratulationsPageP
                 className="inline-flex items-center gap-2 hover:text-emerald-700 transition-colors"
               >
                 <i className="fa-solid fa-graduation-cap text-emerald-600" aria-hidden="true" />
-                <span>Alvin, Joel &amp; Farid</span>
+                <span>Alvin, Farid &amp; Joel</span>
               </button>
             </div>
           </div>
@@ -183,7 +184,7 @@ export default function CongratulationsPage({ onNavigate }: CongratulationsPageP
             Class of 2026
           </p>
           <p className="text-xs sm:text-sm text-slate-500 mt-1.5">
-            Celebration &amp; Wishes from Tamu Billing System — Honoring C.E.O Alvin, Joel, Farid &amp; Classmates
+            Celebration &amp; Wishes from Tamu Billing System — Honoring CEO Alvin, General Manager Farid, HR Joel &amp; Classmates
           </p>
         </footer>
       </div>

@@ -14,7 +14,7 @@ const SCRIPT_LINES = [
   '  [✓] Tamu Billing System — WiFi Hotspot & ISP Billing',
   '  [✓] TamuPOS — Cloud & Offline Point of Sale',
   '  [✓] SNOAMS System — St. Noa Mawaggali S.S.S E-Services',
-  '> GRADUATING TEAM: [ALVIN, JOEL, FARID] + CLASS OF 2026',
+  '> TAMU LEADERSHIP: [ALVIN (CEO), FARID (GM), JOEL (HR)] + CLASS OF 2026',
   '> OFFER ACTIVE: FREE SYSTEM OPERATIONS ALL GRADUATION WEEK',
   '> LAUNCHING CELEBRATION...',
 ];
