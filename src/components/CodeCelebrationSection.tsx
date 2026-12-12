@@ -5,7 +5,12 @@ const celebration = {
   cohort: "Class of 2026",
   from: "Tamu",
   year: 2026,
-  spirit: ["Courage", "Brotherhood", "Resilience", "Excellence"],
+  spirit: [
+    "Courage",
+    "Brotherhood",
+    "Resilience",
+    "Excellence",
+  ],
   tributes: [
     "Every late night and quiet effort built this proud moment.",
     "Throw your caps high — a bright new horizon opens today.",
@@ -21,20 +26,30 @@ function centerText(text, width) {
 }
 
 function buildTribute(event) {
-  const width = 44;
+  const width = 34;
   const rule = "═".repeat(width);
+  const title = \`CONGRATULATIONS \${event.cohort.toUpperCase()}!\`;
+  const subtitle = \`Warm Graduation Wishes from \${event.from}\`;
   const header = [
     \`╔\${rule}╗\`,
-    \`║\${centerText(\`CONGRATULATIONS \${event.cohort.toUpperCase()}!\`, width)}║\`,
-    \`║\${centerText(\`Warm Graduation Wishes from \${event.from}\`, width)}║\`,
+    \`║\${centerText(title, width)}║\`,
+    \`║\${centerText(subtitle, width)}║\`,
     \`╚\${rule}╝\`,
   ];
 
-  const verses = event.tributes.map((line, i) => \`[0\${i + 1}] \${line}\`);
-  const stars = event.spirit.map((word) => \`★ \${word}\`).join("  ");
+  const verses = event.tributes.map(
+    (line, i) => \`[0\${i + 1}] \${line}\`
+  );
+  const stars = event.spirit
+    .map((word) => \`★ \${word}\`)
+    .join("  ");
 
   return [
-    ...header, "", ...verses, "", stars,
+    ...header,
+    "",
+    ...verses,
+    "",
+    stars,
     \`Cheers to \${event.cohort} — With love & pride from \${event.from}!\`,
   ];
 }
@@ -56,12 +71,14 @@ function fallbackRunTribute(): string[] {
     const left = Math.floor(pad / 2);
     return ' '.repeat(left) + text + ' '.repeat(pad - left);
   };
-  const width = 44;
+  const width = 34;
   const rule = '═'.repeat(width);
+  const title = `CONGRATULATIONS ${cohort.toUpperCase()}!`;
+  const subtitle = `Warm Graduation Wishes from ${from}`;
   return [
     `╔${rule}╗`,
-    `║${centerText(`CONGRATULATIONS ${cohort.toUpperCase()}!`, width)}║`,
-    `║${centerText(`Warm Graduation Wishes from ${from}`, width)}║`,
+    `║${centerText(title, width)}║`,
+    `║${centerText(subtitle, width)}║`,
     `╚${rule}╝`,
     '',
     ...tributes.map((line, i) => `[0${i + 1}] ${line}`),
@@ -93,11 +110,13 @@ function compileAndExecute(source: string): { lines: string[]; durationMs: numbe
 
 function CodeLine({ num, children }: { num: number; children: ReactNode }) {
   return (
-    <div className="flex leading-6 hover:bg-emerald-400/[0.06] px-2 -mx-2 rounded transition-colors">
-      <span className="w-8 shrink-0 select-none text-right pr-3 text-emerald-500/40 text-xs pt-[2px]">
+    <div className="flex items-start leading-6 hover:bg-emerald-400/[0.06] px-1.5 sm:px-2 -mx-1.5 sm:-mx-2 rounded transition-colors">
+      <span className="w-6 sm:w-8 shrink-0 select-none text-right pr-2 sm:pr-3 text-emerald-500/40 text-[11px] sm:text-xs pt-[2px]">
         {num}
       </span>
-      <span className="whitespace-pre font-mono text-[12px] sm:text-[13px]">{children}</span>
+      <span className="min-w-0 flex-1 whitespace-pre-wrap break-words font-mono text-[11.5px] sm:text-[13px]">
+        {children}
+      </span>
     </div>
   );
 }
@@ -168,10 +187,10 @@ export default function CodeCelebrationSection() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
-      {/* LEFT PANEL: Creative Class of 2026 Source Code */}
-      <div className="flex flex-col rounded-3xl overflow-hidden bg-[#061812] text-emerald-50 border border-emerald-500/25 shadow-xl shadow-emerald-950/10">
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#092119] border-b border-emerald-500/20">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch">
+      {/* LEFT PANEL: Creative Class of 2026 Source Code (Wraps Cleanly on Mobile) */}
+      <div className="flex flex-col min-w-0 rounded-3xl overflow-hidden bg-[#061812] text-emerald-50 border border-emerald-500/25 shadow-xl shadow-emerald-950/10">
+        <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 bg-[#092119] border-b border-emerald-500/20 gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <i className="fa-solid fa-code text-emerald-400 text-base shrink-0" aria-hidden="true" />
             <span className="font-mono text-xs sm:text-sm font-semibold text-emerald-100 truncate">
@@ -196,7 +215,7 @@ export default function CodeCelebrationSection() {
           </button>
         </div>
 
-        <div className="p-4 sm:p-6 overflow-x-auto flex-1">
+        <div className="p-3.5 sm:p-6 overflow-x-hidden flex-1">
           <CodeLine num={1}>
             <span className="text-emerald-500/75 italic">
               {'// Class of 2026 — Graduation Tribute from Tamu'}
@@ -224,53 +243,66 @@ export default function CodeCelebrationSection() {
           <CodeLine num={6}>
             {'  '}
             <span className="text-emerald-300">spirit</span>: [
-            <span className="text-amber-300">&quot;Courage&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;Brotherhood&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;Resilience&quot;</span>,{' '}
-            <span className="text-amber-300">&quot;Excellence&quot;</span>],
           </CodeLine>
           <CodeLine num={7}>
+            {'    '}
+            <span className="text-amber-300">&quot;Courage&quot;</span>,
+          </CodeLine>
+          <CodeLine num={8}>
+            {'    '}
+            <span className="text-amber-300">&quot;Brotherhood&quot;</span>,
+          </CodeLine>
+          <CodeLine num={9}>
+            {'    '}
+            <span className="text-amber-300">&quot;Resilience&quot;</span>,
+          </CodeLine>
+          <CodeLine num={10}>
+            {'    '}
+            <span className="text-amber-300">&quot;Excellence&quot;</span>,
+          </CodeLine>
+          <CodeLine num={11}>{'  '}],</CodeLine>
+          <CodeLine num={12}>
             {'  '}
             <span className="text-emerald-300">tributes</span>: [
           </CodeLine>
-          <CodeLine num={8}>
+          <CodeLine num={13}>
             {'    '}
             <span className="text-amber-300">
               &quot;Every late night and quiet effort built this proud moment.&quot;
             </span>
             ,
           </CodeLine>
-          <CodeLine num={9}>
+          <CodeLine num={14}>
             {'    '}
             <span className="text-amber-300">
               &quot;Throw your caps high — a bright new horizon opens today.&quot;
             </span>
             ,
           </CodeLine>
-          <CodeLine num={10}>
+          <CodeLine num={15}>
             {'    '}
             <span className="text-amber-300">
               &quot;Carry your dreams boldly and lift others as you climb.&quot;
             </span>
             ,
           </CodeLine>
-          <CodeLine num={11}>
+          <CodeLine num={16}>
             {'    '}
             <span className="text-amber-300">
               &quot;Forever proud of every graduate in the Class of 2026!&quot;
             </span>
             ,
           </CodeLine>
-          <CodeLine num={12}>{'  '}],</CodeLine>
-          <CodeLine num={13}>{'};'}</CodeLine>
-          <CodeLine num={14}> </CodeLine>
-          <CodeLine num={15}>
+          <CodeLine num={17}>{'  '}],</CodeLine>
+          <CodeLine num={18}>{'};'}</CodeLine>
+          <CodeLine num={19}> </CodeLine>
+          <CodeLine num={20}>
             <span className="text-emerald-400">function</span>{' '}
             <span className="text-cyan-300 font-semibold">centerText</span>(
             <span className="text-lime-300">text</span>,{' '}
             <span className="text-lime-300">width</span>) {'{'}
           </CodeLine>
-          <CodeLine num={16}>
+          <CodeLine num={21}>
             {'  '}
             <span className="text-emerald-400">const</span>{' '}
             <span className="text-teal-100">pad</span> ={' '}
@@ -280,7 +312,7 @@ export default function CodeCelebrationSection() {
             <span className="text-lime-300">width</span> -{' '}
             <span className="text-lime-300">text</span>.length);
           </CodeLine>
-          <CodeLine num={17}>
+          <CodeLine num={22}>
             {'  '}
             <span className="text-emerald-400">const</span>{' '}
             <span className="text-teal-100">left</span> ={' '}
@@ -289,7 +321,7 @@ export default function CodeCelebrationSection() {
             <span className="text-teal-100">pad</span> /{' '}
             <span className="text-lime-300">2</span>);
           </CodeLine>
-          <CodeLine num={18}>
+          <CodeLine num={23}>
             {'  '}
             <span className="text-emerald-400">return</span>{' '}
             <span className="text-amber-300">&quot; &quot;</span>.
@@ -301,20 +333,20 @@ export default function CodeCelebrationSection() {
             <span className="text-teal-100">pad</span> -{' '}
             <span className="text-teal-100">left</span>);
           </CodeLine>
-          <CodeLine num={19}>{'}'}</CodeLine>
-          <CodeLine num={20}> </CodeLine>
-          <CodeLine num={21}>
+          <CodeLine num={24}>{'}'}</CodeLine>
+          <CodeLine num={25}> </CodeLine>
+          <CodeLine num={26}>
             <span className="text-emerald-400">function</span>{' '}
             <span className="text-cyan-300 font-semibold">buildTribute</span>(
             <span className="text-lime-300">event</span>) {'{'}
           </CodeLine>
-          <CodeLine num={22}>
+          <CodeLine num={27}>
             {'  '}
             <span className="text-emerald-400">const</span>{' '}
             <span className="text-teal-100">width</span> ={' '}
-            <span className="text-lime-300">44</span>;
+            <span className="text-lime-300">34</span>;
           </CodeLine>
-          <CodeLine num={23}>
+          <CodeLine num={28}>
             {'  '}
             <span className="text-emerald-400">const</span>{' '}
             <span className="text-teal-100">rule</span> ={' '}
@@ -322,79 +354,109 @@ export default function CodeCelebrationSection() {
             <span className="text-cyan-300">repeat</span>(
             <span className="text-teal-100">width</span>);
           </CodeLine>
-          <CodeLine num={24}>
+          <CodeLine num={29}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">title</span> ={' '}
+            <span className="text-amber-300">
+              {'`CONGRATULATIONS ${event.cohort.toUpperCase()}!`'}
+            </span>
+            ;
+          </CodeLine>
+          <CodeLine num={30}>
+            {'  '}
+            <span className="text-emerald-400">const</span>{' '}
+            <span className="text-teal-100">subtitle</span> ={' '}
+            <span className="text-amber-300">
+              {'`Warm Graduation Wishes from ${event.from}`'}
+            </span>
+            ;
+          </CodeLine>
+          <CodeLine num={31}>
             {'  '}
             <span className="text-emerald-400">const</span>{' '}
             <span className="text-teal-100">header</span> = [
           </CodeLine>
-          <CodeLine num={25}>
+          <CodeLine num={32}>
             {'    '}
             <span className="text-amber-300">{'`╔${rule}╗`'}</span>,
           </CodeLine>
-          <CodeLine num={26}>
+          <CodeLine num={33}>
             {'    '}
-            <span className="text-amber-300">
-              {'`║${centerText(`CONGRATULATIONS ${event.cohort.toUpperCase()}!`, width)}║`'}
-            </span>
-            ,
+            <span className="text-amber-300">{'`║${centerText(title, width)}║`'}</span>,
           </CodeLine>
-          <CodeLine num={27}>
+          <CodeLine num={34}>
             {'    '}
-            <span className="text-amber-300">
-              {'`║${centerText(`Warm Graduation Wishes from ${event.from}`, width)}║`'}
-            </span>
-            ,
+            <span className="text-amber-300">{'`║${centerText(subtitle, width)}║`'}</span>,
           </CodeLine>
-          <CodeLine num={28}>
+          <CodeLine num={35}>
             {'    '}
             <span className="text-amber-300">{'`╚${rule}╝`'}</span>,
           </CodeLine>
-          <CodeLine num={29}>{'  '}];</CodeLine>
-          <CodeLine num={30}> </CodeLine>
-          <CodeLine num={31}>
+          <CodeLine num={36}>{'  '}];</CodeLine>
+          <CodeLine num={37}> </CodeLine>
+          <CodeLine num={38}>
             {'  '}
             <span className="text-emerald-400">const</span>{' '}
             <span className="text-teal-100">verses</span> ={' '}
             <span className="text-lime-300">event</span>.tributes.
-            <span className="text-cyan-300">map</span>((
-            <span className="text-lime-300">line</span>,{' '}
-            <span className="text-lime-300">i</span>) =&gt;{' '}
-            <span className="text-amber-300">{'`[0${i + 1}] ${line}`'}</span>);
+            <span className="text-cyan-300">map</span>(
           </CodeLine>
-          <CodeLine num={32}>
+          <CodeLine num={39}>
+            {'    '}(<span className="text-lime-300">line</span>,{' '}
+            <span className="text-lime-300">i</span>) =&gt;{' '}
+            <span className="text-amber-300">{'`[0${i + 1}] ${line}`'}</span>
+          </CodeLine>
+          <CodeLine num={40}>{'  '});</CodeLine>
+          <CodeLine num={41}>
             {'  '}
             <span className="text-emerald-400">const</span>{' '}
             <span className="text-teal-100">stars</span> ={' '}
-            <span className="text-lime-300">event</span>.spirit.
-            <span className="text-cyan-300">map</span>((
+            <span className="text-lime-300">event</span>.spirit
+          </CodeLine>
+          <CodeLine num={42}>
+            {'    '}.<span className="text-cyan-300">map</span>((
             <span className="text-lime-300">word</span>) =&gt;{' '}
-            <span className="text-amber-300">{'`★ ${word}`'}</span>).
-            <span className="text-cyan-300">join</span>(
+            <span className="text-amber-300">{'`★ ${word}`'}</span>)
+          </CodeLine>
+          <CodeLine num={43}>
+            {'    '}.<span className="text-cyan-300">join</span>(
             <span className="text-amber-300">&quot;  &quot;</span>);
           </CodeLine>
-          <CodeLine num={33}> </CodeLine>
-          <CodeLine num={34}>
+          <CodeLine num={44}> </CodeLine>
+          <CodeLine num={45}>
             {'  '}
             <span className="text-emerald-400">return</span> [
           </CodeLine>
-          <CodeLine num={35}>
-            {'    '}...<span className="text-teal-100">header</span>,{' '}
-            <span className="text-amber-300">&quot;&quot;</span>, ...
-            <span className="text-teal-100">verses</span>,{' '}
-            <span className="text-amber-300">&quot;&quot;</span>,{' '}
+          <CodeLine num={46}>
+            {'    '}...<span className="text-teal-100">header</span>,
+          </CodeLine>
+          <CodeLine num={47}>
+            {'    '}
+            <span className="text-amber-300">&quot;&quot;</span>,
+          </CodeLine>
+          <CodeLine num={48}>
+            {'    '}...<span className="text-teal-100">verses</span>,
+          </CodeLine>
+          <CodeLine num={49}>
+            {'    '}
+            <span className="text-amber-300">&quot;&quot;</span>,
+          </CodeLine>
+          <CodeLine num={50}>
+            {'    '}
             <span className="text-teal-100">stars</span>,
           </CodeLine>
-          <CodeLine num={36}>
+          <CodeLine num={51}>
             {'    '}
             <span className="text-amber-300">
               {'`Cheers to ${event.cohort} — With love & pride from ${event.from}!`'}
             </span>
             ,
           </CodeLine>
-          <CodeLine num={37}>{'  '}];</CodeLine>
-          <CodeLine num={38}>{'}'}</CodeLine>
-          <CodeLine num={39}> </CodeLine>
-          <CodeLine num={40}>
+          <CodeLine num={52}>{'  '}];</CodeLine>
+          <CodeLine num={53}>{'}'}</CodeLine>
+          <CodeLine num={54}> </CodeLine>
+          <CodeLine num={55}>
             <span className="text-cyan-300 font-semibold">buildTribute</span>(
             <span className="text-teal-100">celebration</span>).
             <span className="text-cyan-300">forEach</span>((
@@ -405,7 +467,7 @@ export default function CodeCelebrationSection() {
           </CodeLine>
         </div>
 
-        <div className="px-5 py-3.5 bg-[#092119] border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-5 py-3.5 bg-[#092119] border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-xs text-emerald-300/90">
             Class of 2026 • Tribute from <strong className="text-white">Tamu</strong>
           </span>
@@ -424,9 +486,9 @@ export default function CodeCelebrationSection() {
         </div>
       </div>
 
-      {/* RIGHT PANEL: Live Compiler & Output */}
-      <div className="flex flex-col rounded-3xl overflow-hidden bg-[#061812] text-emerald-50 border border-emerald-500/25 shadow-xl shadow-emerald-950/10">
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#092119] border-b border-emerald-500/20 gap-3">
+      {/* RIGHT PANEL: Live Compiler & Output (Zero Sideways Scroll on Mobile) */}
+      <div className="flex flex-col min-w-0 rounded-3xl overflow-hidden bg-[#061812] text-emerald-50 border border-emerald-500/25 shadow-xl shadow-emerald-950/10">
+        <div className="flex flex-wrap items-center justify-between px-4 sm:px-5 py-3.5 bg-[#092119] border-b border-emerald-500/20 gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <i
               className="fa-solid fa-terminal text-emerald-400 text-base shrink-0"
@@ -454,15 +516,15 @@ export default function CodeCelebrationSection() {
         </div>
 
         {/* Compiler Log */}
-        <div className="px-5 py-3.5 bg-[#04110c] border-b border-emerald-500/15 font-mono text-xs space-y-1">
+        <div className="px-4 sm:px-5 py-3.5 bg-[#04110c] border-b border-emerald-500/15 font-mono text-[11.5px] sm:text-xs space-y-1">
           {buildSteps.map((step, i) => (
             <div
               key={i}
-              className={
+              className={`whitespace-pre-wrap break-words ${
                 step.includes('0 errors')
                   ? 'text-emerald-400 font-semibold'
                   : 'text-emerald-400/70'
-              }
+              }`}
             >
               {step}
             </div>
@@ -470,7 +532,7 @@ export default function CodeCelebrationSection() {
         </div>
 
         {/* Live Program Output */}
-        <div className="p-5 sm:p-6 overflow-x-auto flex-1 bg-[#05140f] font-mono text-[12px] sm:text-[13px] leading-6">
+        <div className="p-4 sm:p-6 overflow-x-hidden flex-1 bg-[#05140f] font-mono text-[11.5px] sm:text-[13px] leading-6">
           {outputLines.map((line, idx) => {
             const isBox =
               line.startsWith('╔') || line.startsWith('║') || line.startsWith('╚');
@@ -483,13 +545,13 @@ export default function CodeCelebrationSection() {
                 key={idx}
                 className={
                   isBox
-                    ? 'whitespace-pre text-emerald-300 font-semibold'
+                    ? 'whitespace-pre text-[10.5px] sm:text-[13px] leading-5 sm:leading-6 text-emerald-300 font-semibold'
                     : isStars
-                    ? 'whitespace-pre text-amber-300 font-semibold pt-1'
+                    ? 'whitespace-pre-wrap break-words text-amber-300 font-semibold pt-1'
                     : isClosing
-                    ? 'whitespace-pre text-lime-300 font-bold pt-1'
+                    ? 'whitespace-pre-wrap break-words text-lime-300 font-bold pt-1'
                     : isVerse
-                    ? 'whitespace-pre text-emerald-50/95'
+                    ? 'whitespace-pre-wrap break-words text-emerald-50/95'
                     : 'h-3'
                 }
               >
@@ -504,7 +566,7 @@ export default function CodeCelebrationSection() {
         </div>
 
         {/* Output Footer */}
-        <div className="px-5 py-3.5 bg-[#092119] border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-5 py-3.5 bg-[#092119] border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-mono text-xs text-emerald-300/90">
             <i
               className={

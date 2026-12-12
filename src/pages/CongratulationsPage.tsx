@@ -255,12 +255,13 @@ export default function CongratulationsPage({ onNavigate }: CongratulationsPageP
             <div className="aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl shadow-emerald-950/15 border-4 border-white bg-emerald-950">
               <video
                 ref={videoRef}
-                src="/20261210_094021.mp4#t=0.1"
                 controls
                 playsInline
                 preload="metadata"
                 className="w-full h-full object-cover block"
-              />
+              >
+                <source src="/20261210_094021.mp4#t=0.1" type="video/mp4" />
+              </video>
             </div>
           </div>
         </section>

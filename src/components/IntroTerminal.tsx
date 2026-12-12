@@ -80,13 +80,13 @@ const IntroTerminal = ({ onComplete }: IntroTerminalProps) => {
                   {index + 1}
                 </span>
                 <span
-                  className={
+                  className={`min-w-0 flex-1 break-words ${
                     isOffer
                       ? 'text-lime-300 font-semibold'
                       : isReady
                       ? 'text-teal-300'
                       : 'text-emerald-400'
-                  }
+                  }`}
                 >
                   {line}
                   {index === visibleCount - 1 && (

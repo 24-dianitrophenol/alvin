@@ -44,7 +44,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70">
+    <div className="min-h-screen overflow-x-clip bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70">
       <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
       <MobileNavigation currentPage={currentPage} onNavigate={handleNavigate} />
 
